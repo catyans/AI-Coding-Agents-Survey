@@ -1,0 +1,38 @@
+{
+  "schema_version": 2,
+  "executed_at_utc": "2026-08-09T08:10:27.321515+00:00",
+  "eligibility_cutoff": "2026-02-28",
+  "review_design": "discovery audit for a structured scoping survey; not a PRISMA screen",
+  "date_policy": {
+    "arXiv": "submitted date through 2026-02-28",
+    "Semantic Scholar": "publicationDateOrYear through 2026-02-28",
+    "DBLP": "2021-2025 by DBLP year; 2026 only with Crossref DOI date through 2026-02-28"
+  },
+  "index_drift_warning": "Re-execution may change counts as database indexes and metadata change; the submitted snapshot is authoritative for this revision.",
+  "counted_query_scope": "primary Boolean query only",
+  "arxiv": {
+    "per_query": {
+      "primary_boolean": 11290
+    },
+    "unique_records": 11254
+  },
+  "dblp": {
+    "per_query": {
+      "primary_decomposed": 704
+    },
+    "unique_records": 654,
+    "dblp_2026_examined": 381,
+    "dblp_2026_verified_pre_cutoff": 68,
+    "dblp_2026_date_indeterminate_or_post_cutoff_excluded": 313
+  },
+  "crossref_cache_entries": 117,
+  "semantic_scholar": {
+    "per_query": {
+      "primary_boolean": 17877
+    },
+    "unique_records": 17876
+  },
+  "within_database_unique_total": 29784,
+  "cross_database_unique": 18261,
+  "elapsed_seconds": 458.5
+}

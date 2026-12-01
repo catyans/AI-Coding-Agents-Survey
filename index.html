@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From Code Completion to Agentic Development — Survey Project Page</title>
+  <meta name="description" content="A structured scoping survey of AI coding agents, ecosystems, and evolving software engineering practice. Published in Data Science and Engineering (Springer Nature, 2026)." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --navy: #0b1220;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --coral: #f97316;
+      --red: #ef4444;
+      --green: #10b981;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.68;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Top bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 18, 32, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    .topbar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 60px; gap: 16px;
+    }
+    .brand { font-weight: 700; font-size: 0.95rem; letter-spacing: 0.01em; color: #f8fafc; }
+    .nav-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+    .nav-links a { color: #cbd5e1; font-size: 0.88rem; font-weight: 500; }
+    .nav-links a:hover { color: #fff; text-decoration: none; }
+    .lang-toggle {
+      display: inline-flex; background: rgba(255,255,255,0.1);
+      border-radius: 999px; padding: 3px; border: 1px solid rgba(255,255,255,0.16);
+    }
+    .lang-btn {
+      border: none; background: transparent; color: #cbd5e1;
+      padding: 5px 12px; border-radius: 999px; cursor: pointer;
+      font-size: 0.82rem; font-weight: 600; transition: all 0.2s;
+    }
+    .lang-btn.active { background: var(--blue); color: #fff; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #0b1220 0%, #111c33 100%);
+      color: #f8fafc;
+      padding: 56px 0 64px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .badges { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 22px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: rgba(37, 99, 235, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35);
+    }
+    .badge.cyan { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border-color: rgba(6, 182, 212, 0.35); }
+    .badge.green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.35); }
+    .badge.coral { background: rgba(249, 115, 22, 0.16); color: #fdba74; border-color: rgba(249, 115, 22, 0.35); }
+
+    .hero h1 {
+      text-align: center; font-size: clamp(1.75rem, 3.6vw, 2.65rem);
+      line-height: 1.24; margin: 0 auto 14px; max-width: 920px; font-weight: 800;
+    }
+    .hero .subtitle {
+      text-align: center; color: #cbd5e1; font-size: 1.05rem;
+      max-width: 780px; margin: 0 auto 22px;
+    }
+    .authors { text-align: center; font-size: 0.96rem; color: #e2e8f0; margin-bottom: 6px; }
+    .affiliations { text-align: center; font-size: 0.86rem; color: #94a3b8; margin-bottom: 26px; }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-outline { background: rgba(255,255,255,0.06); color: #f8fafc; border: 1px solid rgba(255,255,255,0.18); }
+    .btn-outline:hover { background: rgba(255,255,255,0.12); }
+
+    .hero-img-wrap {
+      border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .hero-img-wrap img { display: block; width: 100%; height: auto; }
+
+    /* Stats strip */
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px; margin: -28px 0 42px; position: relative; z-index: 2;
+    }
+    .stat-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow);
+    }
+    .stat-num { font-size: 1.8rem; font-weight: 800; color: var(--blue); line-height: 1.15; }
+    .stat-num.coral { color: var(--coral); }
+    .stat-label { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+
+    /* Sections */
+    section { padding: 42px 0; }
+    .section-title { font-size: 1.65rem; font-weight: 800; margin: 0 0 10px; color: var(--ink); }
+    .section-desc { color: var(--muted); margin: 0 0 24px; max-width: 820px; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow);
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); }
+    .card p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+    .tag-num {
+      display: inline-block; font-size: 0.76rem; font-weight: 700;
+      padding: 2px 9px; border-radius: 999px; background: #eff6ff; color: var(--blue);
+      margin-bottom: 10px;
+    }
+
+    .figure-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; box-shadow: var(--shadow); margin: 20px 0;
+    }
+    .figure-card img { width: 100%; height: auto; border-radius: 10px; display: block; }
+    .figure-caption { font-size: 0.86rem; color: var(--muted); margin-top: 10px; text-align: center; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-weight: 700; color: var(--ink); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 600; background: #eff6ff; color: #1d4ed8;
+    }
+    .pill.warn { background: #fff7ed; color: #c2410c; }
+    .pill.gray { background: #f1f5f9; color: #475569; }
+
+    /* Citation */
+    .cite-box {
+      position: relative; background: #0f172a; color: #e2e8f0;
+      border-radius: var(--radius); padding: 20px 22px; overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem; line-height: 1.55;
+    }
+    .copy-btn {
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(255,255,255,0.12); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+      padding: 6px 12px; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+    }
+    .copy-btn:hover { background: var(--blue); border-color: var(--blue); }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 32px 0 48px;
+      color: var(--muted); font-size: 0.88rem; text-align: center;
+    }
+
+    /* Language visibility */
+    body[data-lang="en"] .zh { display: none !important; }
+    body[data-lang="zh"] .en { display: none !important; }
+  </style>
+</head>
+<body data-lang="en">
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="en">AI Coding Agents Survey (DSE 2026)</span>
+        <span class="zh">AI 编程智能体综述（DSE 2026）</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#overview"><span class="en">Overview</span><span class="zh">核心概览</span></a>
+        <a href="#taxonomy"><span class="en">Taxonomy</span><span class="zh">五维分类法</span></a>
+        <a href="#findings"><span class="en">Key Findings</span><span class="zh">关键发现</span></a>
+        <a href="#data"><span class="en">Open Data</span><span class="zh">开放数据</span></a>
+        <a href="#citation"><span class="en">Citation</span><span class="zh">引用</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="badges">
+        <span class="badge">Data Science and Engineering (Springer Nature)</span>
+        <span class="badge cyan">DOI: 10.1007/s41019-026-00371-9</span>
+        <span class="badge green">Open Access · CC BY 4.0</span>
+        <span class="badge coral">
+          <span class="en">Evidence Cutoff: Feb 28, 2026</span>
+          <span class="zh">文献截止日：2026 年 2 月 28 日</span>
+        </span>
+      </div>
+
+      <h1>
+        <span class="en">From Code Completion to Agentic Development: A Survey of AI Coding Agents, Ecosystems, and Evolving Software Engineering Practice</span>
+        <span class="zh">从代码补全到智能体开发：AI 编程智能体、生态系统与软件工程实践演进综述</span>
+      </h1>
+
+      <p class="subtitle">
+        <span class="en">An auditable, evidence-calibrated scoping survey decoupling computational architecture from human oversight and separating technical capability from commercial and adoption signals.</span>
+        <span class="zh">一份可审计、证据校准的结构化范围综述：将“计算架构”与“人工监督”彻底解耦，并严格区分技术能力、商业表现与真实采用证据。</span>
+      </p>
+
+      <div class="authors">
+        Yanshu Wang<sup>1</sup>, Chenfeng Yang<sup>2</sup>, Shuyang Hou<sup>1</sup>, Xinye Xu<sup>1</sup>, Bin Cui<sup>1</sup>, Yanbing Jiang<sup>1</sup>, Tong Yang<sup>1,*</sup>
+      </div>
+      <div class="affiliations">
+        <span class="en"><sup>1</sup>Peking University, Beijing, China &nbsp;·&nbsp; <sup>2</sup>Zhejiang University, Hangzhou, China &nbsp;·&nbsp; Published Online: Nov 13, 2026</span>
+        <span class="zh"><sup>1</sup>北京大学 &nbsp;·&nbsp; <sup>2</sup>浙江大学 &nbsp;·&nbsp; 在线发表日期：2026 年 11 月 13 日</span>
+      </div>
+
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://doi.org/10.1007/s41019-026-00371-9" target="_blank" rel="noopener">
+          <span class="en">Read Open-Access Paper</span>
+          <span class="zh">阅读开放获取原文</span>
+        </a>
+        <a class="btn btn-outline" href="https://github.com/catyans/AI-Coding-Agents-Survey/blob/main/README.md">
+          <span class="en">GitHub README (EN)</span>
+          <span class="zh">英文 README</span>
+        </a>
+        <a class="btn btn-outline" href="https://github.com/catyans/AI-Coding-Agents-Survey/blob/main/README_zh.md">
+          <span class="en">GitHub README (中文)</span>
+          <span class="zh">中文 README</span>
+        </a>
+        <a class="btn btn-outline" href="data/evidence-corpus.csv">
+          <span class="en">Evidence Ledger (154 CSV)</span>
+          <span class="zh">154 篇证据账本 (CSV)</span>
+        </a>
+      </div>
+
+      <div class="hero-img-wrap">
+        <img src="assets/cover_banner.png" alt="From Code Completion to Agentic Development Hero Banner" />
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">18,261</div>
+        <div class="stat-label">
+          <span class="en">Cross-database unique discovery records (arXiv · Semantic Scholar · DBLP)</span>
+          <span class="zh">三大数据库跨库去重候选记录（arXiv · Semantic Scholar · DBLP）</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">154</div>
+        <div class="stat-label">
+          <span class="en">Evidence-graded sources (92 Tier-A peer-reviewed, 30 preprints, 32 context)</span>
+          <span class="zh">分级证据语料库（92 篇同行评审、30 篇预印本、32 份行业与背景信源）</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5 Axes · 12 Systems</div>
+        <div class="stat-label">
+          <span class="en">Orthogonal taxonomy decoupling computational architecture from human oversight</span>
+          <span class="zh">五维正交分类法，将“计算架构”与“人工监督”彻底解耦并重编码 12 个系统</span>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num coral">0 / 14</div>
+        <div class="stat-label">
+          <span class="en">Representative benchmarks evaluating human–agent collaboration factors</span>
+          <span class="zh">14 个主流编程评测基准中评估人机协作与可审查性的数量</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="overview">
+      <h2 class="section-title">
+        <span class="en">Survey Architecture &amp; Visual Overview</span>
+        <span class="zh">综述全景架构与视觉导览</span>
+      </h2>
+      <p class="section-desc">
+        <span class="en">We organize five years of AI coding evolution (2021–February 2026) into a transparent analytical map spanning taxonomy, six core technical pillars, five engineering trade-offs, SDLC evidence density, commercial archetypes, developer productivity evidence, benchmarks, and governance.</span>
+        <span class="zh">本综述系统梳理 2021 年至 2026 年 2 月底的 AI 编程演进脉络，覆盖五维分类法、六大技术支柱与五大工程权衡、SDLC 证据图谱、商业原型、生产力实证、基准审计与生态治理。</span>
+      </p>
+
+      <div class="figure-card en">
+        <img src="assets/survey_overview_en.png" alt="English Survey Architecture Overview" />
+        <div class="figure-caption">Survey Architecture, Corpus Rigor, Five-Dimensional Taxonomy, and Four Analytical Pillars.</div>
+      </div>
+      <div class="figure-card zh">
+        <img src="assets/fig1_evolution_timeline.png" alt="AI编程演进全景图" />
+        <div class="figure-caption">图 1：AI 编程四阶段演进全景图（2021–2026.02）——交互重心持续迁移，但四类模式长期并存。</div>
+      </div>
+    </section>
+
+    <section id="taxonomy">
+      <h2 class="section-title">
+        <span class="en">Five-Dimensional Taxonomy &amp; 12-System Matrix</span>
+        <span class="zh">五维分类法与 12 个代表系统重编码</span>
+      </h2>
+      <p class="section-desc">
+        <span class="en">Each system receives exactly one primary value per dimension. Commercial systems without verifiable public architectural disclosure are explicitly marked <strong>Undisclosed</strong>.</span>
+        <span class="zh">每个系统在五个正交维度上仅取唯一主值；公开资料不足以验证内部控制回路的闭源商业系统均严谨标注为<strong>未披露（Undisclosed）</strong>。</span>
+      </p>
+
+      <div class="figure-card zh">
+        <img src="assets/fig2_five_dim_taxonomy.png" alt="五维分类法框架图" />
+        <div class="figure-caption">图 2：五维分类法核心框架及“计算架构 × 人工监督”解耦对照。</div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="en">System</span><span class="zh">代表系统</span></th>
+              <th><span class="en">Interaction</span><span class="zh">交互范式</span></th>
+              <th><span class="en">Architecture</span><span class="zh">计算架构</span></th>
+              <th><span class="en">Deployment</span><span class="zh">部署形态</span></th>
+              <th><span class="en">Orchestration</span><span class="zh">编排模式</span></th>
+              <th><span class="en">Human Oversight</span><span class="zh">人工监督</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>GitHub Copilot (completion)</strong></td><td>Completion</td><td><span class="pill gray">Fixed pipeline</span></td><td>IDE</td><td>Self-contained</td><td>Continuous steering</td></tr>
+            <tr><td><strong>Cursor Agent</strong></td><td>Agentic</td><td><span class="pill">Single agent</span></td><td>IDE</td><td>Self-contained</td><td>Approval-gated</td></tr>
+            <tr><td><strong>Claude Code</strong></td><td>Agentic</td><td><span class="pill">Single agent</span></td><td>CLI</td><td>Self-contained</td><td>Approval-gated</td></tr>
+            <tr><td><strong>Aider</strong></td><td>Agentic</td><td><span class="pill">Single agent</span></td><td>CLI</td><td>Self-contained</td><td>Approval-gated</td></tr>
+            <tr><td><strong>SWE-agent</strong></td><td>Agentic</td><td><span class="pill">Single agent</span></td><td>CLI</td><td>Self-contained</td><td>Review at completion</td></tr>
+            <tr><td><strong>Agentless</strong></td><td>Agentic</td><td><span class="pill gray">Fixed pipeline</span></td><td>Library/framework</td><td>Self-contained</td><td>Review at completion</td></tr>
+            <tr><td><strong>OpenHands (CodeAct)</strong></td><td>Agentic</td><td><span class="pill">Single agent</span></td><td>Library/framework</td><td>Framework-managed</td><td>Approval-gated</td></tr>
+            <tr><td><strong>AutoCodeRover</strong></td><td>Agentic</td><td><span class="pill">Single agent</span></td><td>CLI</td><td>Self-contained</td><td>Review at completion</td></tr>
+            <tr><td><strong>MetaGPT</strong></td><td>Agentic</td><td><span class="pill">Multi-agent</span></td><td>Library/framework</td><td>Framework-managed</td><td>Review at completion</td></tr>
+            <tr><td><strong>ChatDev</strong></td><td>Agentic</td><td><span class="pill">Multi-agent</span></td><td>Library/framework</td><td>Framework-managed</td><td>Review at completion</td></tr>
+            <tr><td><strong>MASAI</strong></td><td>Agentic</td><td><span class="pill">Multi-agent</span></td><td>Library/framework</td><td>Framework-managed</td><td>Review at completion</td></tr>
+            <tr><td><strong>Devin</strong></td><td><span class="pill warn">Lifecycle-wide target</span></td><td><span class="pill warn">Undisclosed</span></td><td>Web/cloud</td><td><span class="pill warn">Undisclosed</span></td><td><span class="pill warn">Undisclosed</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="findings">
+      <h2 class="section-title">
+        <span class="en">Key Empirical Findings &amp; Future Roadmap</span>
+        <span class="zh">关键实证发现与未来演进蓝图</span>
+      </h2>
+      <div class="card-grid">
+        <div class="card">
+          <span class="tag-num">01</span>
+          <h3><span class="en">Beyond Base Models</span><span class="zh">超越单一模型能力</span></h3>
+          <p><span class="en">Repo maps, ACI/tool harnesses, context compression (ACE), and fixed pipelines (Agentless) often impact task outcomes as strongly as base-model scaling.</span><span class="zh">仓库符号图、ACI 工具接口、上下文工程（ACE）乃至固定流水线（Agentless）对系统表现的影响常常不亚于基座模型升级。</span></p>
+        </div>
+        <div class="card">
+          <span class="tag-num">02</span>
+          <h3><span class="en">Productivity &amp; Trust Paradox</span><span class="zh">生产力与信任悖论</span></h3>
+          <p><span class="en">Controlled tasks showed +55% speedups, yet METR's 2025 RCT measured 19% slower completion for experienced OSS maintainers—while 84% adopt/plan AI use alongside 46% accuracy distrust.</span><span class="zh">受控实验曾报告提速 55%，但 METR 2025 随机对照试验中资深开源维护者反而慢了 19%；同时 84% 使用/计划使用 AI 与 46% 明确不信任并存。</span></p>
+        </div>
+        <div class="card">
+          <span class="tag-num">03</span>
+          <h3><span class="en">SWE-bench Turning Point</span><span class="zh">SWE-bench 评测拐点</span></h3>
+          <p><span class="en">OpenAI stopped reporting SWE-bench Verified on Feb 23, 2026 (at 80.9%) due to test defects and exposure risk, moving toward SWE-bench Pro. Cross-benchmark gaps alone do not prove gaming.</span><span class="zh">在公开分数升至 80.9% 后，OpenAI 于 2026 年 2 月 23 日因测试缺陷与污染风险停报 Verified 并推荐 Pro；综述强调分数差本身不足以断定“刷榜”。</span></p>
+        </div>
+        <div class="card">
+          <span class="tag-num">04</span>
+          <h3><span class="en">4-Layer Interop Hypothesis</span><span class="zh">四层互操作协议栈假说</span></h3>
+          <p><span class="en">Tool Access (MCP) → Agent Collaboration (A2A) → Orchestration → Governance forms an analytical roadmap across 7 open research directions—not yet an established standard.</span><span class="zh">工具访问（MCP）→ 智能体协作（A2A）→ 编排调度 → 治理与安全构成面向七大开放方向的分析分层，仍待独立实证与标准化验证。</span></p>
+        </div>
+      </div>
+
+      <div class="figure-card zh" style="margin-top: 24px;">
+        <img src="assets/fig3_tech_pillars_tradeoffs.png" alt="六大技术支柱与五大工程权衡" />
+        <div class="figure-caption">图 3：AI 编程智能体六大技术支柱与五大工程权衡。</div>
+      </div>
+      <div class="figure-card zh">
+        <img src="assets/fig4_productivity_eval_gap.png" alt="生产力悖论与评测拐点" />
+        <div class="figure-caption">图 4：生产力悖论、信任鸿沟、评测盲区与开源治理警报。</div>
+      </div>
+      <div class="figure-card zh">
+        <img src="assets/fig5_four_layer_future.png" alt="四层互操作协议栈与七大未来方向" />
+        <div class="figure-caption">图 5：四层互操作协议栈分析假说与七大开放研究方向。</div>
+      </div>
+    </section>
+
+    <section id="data">
+      <h2 class="section-title">
+        <span class="en">Open Reproducibility &amp; Audit Ledgers</span>
+        <span class="zh">开放复现包与机读审计账本</span>
+      </h2>
+      <p class="section-desc">
+        <span class="en">All corpus counts, source appraisals, claim-to-evidence mappings, and taxonomy coding decisions are publicly inspectable under CC BY 4.0 / MIT licenses.</span>
+        <span class="zh">所有数据库检索计数、154 篇信源评级、核心论断溯源与 12 系统五维编码表均以开放格式公开，支持独立核查与二次研究。</span>
+      </p>
+      <div class="card-grid">
+        <div class="card">
+          <h3><a href="data/evidence-corpus.csv">evidence-corpus.csv</a></h3>
+          <p><span class="en">All 154 graded sources (Tier A/B/C/D, peer-review status, retrieval route, appraisal notes).</span><span class="zh">完整 154 个信源的分级、同行评审状态、检索来源与质量评注。</span></p>
+        </div>
+        <div class="card">
+          <h3><a href="data/taxonomy-coding.csv">taxonomy-coding.csv</a></h3>
+          <p><span class="en">Exact 5-dimensional primary-value coding and rationale notes for all 12 benchmark systems.</span><span class="zh">12 个代表系统在五个正交维度上的唯一主值编码及判定理由。</span></p>
+        </div>
+        <div class="card">
+          <h3><a href="data/claim-evidence.csv">claim-evidence.csv</a></h3>
+          <p><span class="en">Claim-level traceability linking manuscript assertions directly to bounded evidence scopes.</span><span class="zh">正文核心论断与限定证据范围、文献引用键的逐条溯源表。</span></p>
+        </div>
+        <div class="card">
+          <h3><a href="data/discovery_counts.json">discovery_counts.json</a></h3>
+          <p><span class="en">Authoritative discovery-search snapshot across arXiv, Semantic Scholar, and Crossref-audited DBLP.</span><span class="zh">arXiv、Semantic Scholar 与 Crossref 核验版 DBLP 检索去重权威快照。</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="citation">
+      <h2 class="section-title">
+        <span class="en">Citation</span>
+        <span class="zh">引用格式（BibTeX）</span>
+      </h2>
+      <div class="cite-box">
+        <button class="copy-btn" id="copyBtn" onclick="copyBibtex()">Copy BibTeX</button>
+<pre id="bibtexCode" style="margin:0;">@article{wang2026fromcodecompletion,
+  title     = {From Code Completion to Agentic Development: A Survey of AI Coding Agents, Ecosystems, and Evolving Software Engineering Practice},
+  author    = {Wang, Yanshu and Yang, Chenfeng and Hou, Shuyang and Xu, Xinye and Cui, Bin and Jiang, Yanbing and Yang, Tong},
+  journal   = {Data Science and Engineering},
+  year      = {2026},
+  month     = {nov},
+  doi       = {10.1007/s41019-026-00371-9},
+  url       = {https://doi.org/10.1007/s41019-026-00371-9},
+  publisher = {Springer Science and Business Media LLC}
+}</pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <span class="en">Published Open Access (CC BY 4.0) in <em>Data Science and Engineering</em> (Springer Nature, 2026). Contact: <code>yanshuwang@pku.edu.cn</code> / <code>yangtong@pku.edu.cn</code>.</span>
+        <span class="zh">论文以开放获取（CC BY 4.0）发表于 Springer Nature《Data Science and Engineering》（2026）。联系作者：<code>yanshuwang@pku.edu.cn</code> / <code>yangtong@pku.edu.cn</code>。</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.body.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', lang === 'zh');
+      document.getElementById('copyBtn').textContent = lang === 'zh' ? '复制 BibTeX' : 'Copy BibTeX';
+    }
+    function copyBibtex() {
+      const text = document.getElementById('bibtexCode').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const isZh = document.body.getAttribute('data-lang') === 'zh';
+        btn.textContent = isZh ? '已复制 ✓' : 'Copied ✓';
+        setTimeout(() => { btn.textContent = isZh ? '复制 BibTeX' : 'Copy BibTeX'; }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>

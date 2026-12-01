@@ -1,0 +1,11 @@
+claim_id,manuscript_location,claim_summary,citation_keys,evidence_scope,cutoff_status
+C01,Section 1.4,Discovery-search counts by database,discovery_counts.json,API results at execution date filtered to 2026-02-28,eligible
+C02,Section 2.2.2,OpenAI reported SWE-bench Verified rise from 74.9% to 80.9%,openai2026verified,OpenAI audit and reporting decision dated 2026-02-23,eligible
+C03,Section 7.3,METR reported 19% longer completion time,metr2025,Experienced open-source developers on familiar repositories with evaluated tools,eligible
+C04,Section 7.3,84% using or planning AI tools and 46% distrust accuracy,stackoverflow2025,Stack Overflow 2025 survey respondents and survey wording,eligible
+C05,Section 8.2,Terminal-Bench contains 89 curated terminal tasks,merrill2026terminalbench,Version described in January 2026 preprint,eligible
+C06,Section 8.2,BaxBench combines 28 scenarios 14 frameworks and 6 languages into 392 tasks,vero2025baxbench,Task construction in 2025 preprint,eligible
+C07,Section 8.1,OpenAI stopped reporting Verified but maintainers retained dataset,openai2026verified;swebenchmaintainers2024,Actor-specific status as of 2026-02-28,eligible
+C08,Section 8.1,SWE-bench Pro announced 19 September 2025,scale2025swepro;swebenchpro2026,Primary announcement plus paper,eligible
+C09,Section 2.3.2,SWE-agent reports ACI improvement up to 40% over its naive interface baseline,yang2024sweagent,Paper-specific ablation under reported benchmark configuration,eligible
+C10,Section 7.3,Peng et al. report 55% faster completion,peng2023copilot,One controlled task and participant sample; not production-wide productivity,eligible

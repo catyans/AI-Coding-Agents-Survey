@@ -1,0 +1,13 @@
+system,interaction_scope,computational_architecture,deployment_form,orchestration_mode,human_oversight_mode,coding_note
+GitHub Copilot (completion),Completion,Fixed pipeline,IDE,Self-contained,Continuous steering,Completion mode has no adaptive action-selection loop
+Cursor Agent,Agentic,Single agent,IDE,Self-contained,Approval-gated,Optional MCP support does not change the default orchestration code
+Claude Code,Agentic,Single agent,CLI,Self-contained,Approval-gated,Optional MCP support does not change the default orchestration code
+Aider,Agentic,Single agent,CLI,Self-contained,Approval-gated,Primary documented terminal workflow
+SWE-agent,Agentic,Single agent,CLI,Self-contained,Review at completion,Research reference implementation
+Agentless,Agentic,Fixed pipeline,Library/framework,Self-contained,Review at completion,Predetermined localization and repair stages are not multiple agents
+OpenHands (CodeAct),Agentic,Single agent,Library/framework,Framework-managed,Approval-gated,CodeAct reference agent within OpenHands runtime
+AutoCodeRover,Agentic,Single agent,CLI,Self-contained,Review at completion,Staged search and editing within one adaptive control loop
+MetaGPT,Agentic,Multi-agent,Library/framework,Framework-managed,Review at completion,Role-specialized agents in a reusable framework
+ChatDev,Agentic,Multi-agent,Library/framework,Framework-managed,Review at completion,Role-specialized conversational agents
+MASAI,Agentic,Multi-agent,Library/framework,Framework-managed,Review at completion,Modular sub-agents with distinct roles
+Devin,Lifecycle-wide target,Undisclosed,Web/cloud,Undisclosed,Undisclosed,Public product positioning does not disclose enough to infer internal control or default intervention
