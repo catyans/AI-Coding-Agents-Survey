@@ -1,0 +1,223 @@
+/* Reconstruct the editorial figures with vector icons and interactive HTML nodes. */
+summary { cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary:focus-visible { outline: 3px solid var(--blue); outline-offset: -4px; border-radius: 6px; }
+.expand-mark { display: grid; place-items: center; width: 26px; height: 26px; flex-shrink: 0; border: 1px solid #aebbb7; border-radius: 50%; color: var(--teal); font: 22px/1 var(--sans); transition: transform .18s, background .18s; }
+[aria-expanded="true"] > .expand-mark, details[open] > summary .expand-mark { transform: rotate(45deg); color: white; background: var(--teal); border-color: var(--teal); }
+.diagram-icon { display: block; width: 60px; height: 60px; flex-shrink: 0; color: var(--node-accent, var(--teal)); }
+.diagram-icon svg { display: block; width: 100%; height: 100%; }
+
+/* The hero is a connected workflow, with each stage opening in place. */
+.hero-workflow { align-self: center; padding: 28px; background: #edf1e9; }
+.hero-workflow .art-topline { font: 13px/1.5 var(--sans); letter-spacing: .07em; font-weight: 650; }
+.workflow-live { color: var(--teal); white-space: nowrap; letter-spacing: 0; }
+.workflow-live::before { content: ""; display: inline-block; width: 6px; height: 6px; background: var(--teal); border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+.hero-workflow h2, html[data-lang="zh"] .hero-workflow h2 { font-size: 31px; margin: 24px 0; line-height: 1.35; }
+.workflow-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; position: relative; }
+.workflow-steps::before { content: ""; position: absolute; inset: 55px 24%; border: 1px dashed #6e9489; pointer-events: none; }
+.workflow-steps details { position: relative; border: 1px solid #c5d1c5; border-radius: 7px; background: #fffefa; }
+.workflow-steps details:nth-child(2), .workflow-steps details:nth-child(3) { background: #e6edf8; }
+.workflow-steps summary { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 18px; min-height: 150px; }
+.workflow-steps .diagram-icon { width: 44px; height: 44px; }
+.workflow-number { position: absolute; right: 18px; top: 19px; font: 14px ui-monospace, monospace; color: var(--teal); }
+.workflow-steps strong { font-size: 17px; line-height: 1.5; font-weight: 650; padding-right: 10px; }
+.workflow-steps .expand-mark { position: absolute; right: 10px; bottom: 10px; width: 20px; height: 20px; font-size: 18px; }
+.workflow-steps p { font-size: 16px; line-height: 1.8; color: var(--muted); padding: 0 18px 18px; }
+.workflow-more { margin-top: 22px; }
+
+.figure-explorer { padding: 32px; background: #faf9f4; }
+.explorer-heading { margin-bottom: 30px; padding-left: 20px; border-left: 5px solid var(--blue); }
+.explorer-heading h3 { font-size: clamp(27px, 2.5vw, 35px); font-weight: 700; letter-spacing: -.025em; line-height: 1.35; }
+.explorer-heading p { margin-top: 10px; font-size: 17px; line-height: 1.8; color: var(--muted); }
+.explorer-group + .explorer-group { margin-top: 30px; }
+.explorer-group-title { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; font-size: 20px; font-weight: 700; line-height: 1.5; }
+.explorer-group-title::after { content: ""; flex: 1; height: 1px; background: #aeb8b7; }
+.group-number { display: grid; place-items: center; width: 34px; height: 28px; border-radius: 3px; background: var(--blue); color: white; font: 600 16px/1 ui-monospace, monospace; flex-shrink: 0; }
+.diagram-grid { display: grid; gap: 0; }
+.diagram-node { position: relative; text-align: left; padding: 22px; display: flex; align-items: center; gap: 20px; min-width: 0; border: 1px solid transparent; border-radius: 4px; transition: background .18s, border-color .18s; }
+.diagram-node:hover { background: #eaf0f1; border-color: #bacbd2; }
+.diagram-node[aria-expanded="true"] { background: #edf2f7; border-color: #7898b6; }
+.diagram-node:focus-visible { outline-offset: -3px; }
+.diagram-node-copy { display: block; min-width: 0; }
+.diagram-node > .expand-mark { position: absolute; right: 10px; top: 10px; width: 20px; height: 20px; font-size: 18px; opacity: .65; }
+.diagram-node:hover > .expand-mark, .diagram-node[aria-expanded="true"] > .expand-mark { opacity: 1; }
+.topic-tag { display: block; margin-bottom: 4px; font: 600 15px/1.5 ui-monospace, monospace; color: var(--node-accent, var(--teal)); }
+.topic-title { display: block; font-size: 20px; font-weight: 700; line-height: 1.45; }
+.topic-deck { display: block; font-size: 16px; line-height: 1.7; margin-top: 7px; color: var(--muted); }
+.diagram-details:has(.diagram-detail:not([hidden])) { margin-top: 18px; }
+.diagram-detail { position: relative; padding: 24px 28px; background: #edf2f6; border: 1px solid #c4d0db; border-left: 4px solid var(--blue); border-radius: 5px; margin-top: 10px; scroll-margin: 150px 0 24px; }
+.diagram-detail h5 { font-size: 20px; line-height: 1.5; margin: 0 44px 12px 0; font-weight: 650; }
+.diagram-detail p { font-size: 17px; line-height: 1.85; color: #354d57; max-width: 980px; }
+.detail-close { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; font-size: 26px; color: var(--muted); }
+.detail-close:hover { color: var(--blue); }
+.topic-source { display: inline-block; font-size: 15px; color: var(--blue); margin-top: 14px; padding-block: 4px; line-height: 1.6; }
+.topic-source:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Six pillars and five visible, two-sided choices, as in the original figure. */
+.diagram-pillars { grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid #c1c8c5; }
+.diagram-pillars .diagram-node { min-height: 152px; border-radius: 0; border-right: 1px solid #c1c8c5; border-bottom: 1px solid #c1c8c5; padding: 22px 18px; gap: 16px; }
+.diagram-pillars .diagram-node:nth-child(3n) { border-right-color: transparent; }
+.diagram-pillars .diagram-node:nth-last-child(-n+3) { border-bottom-color: transparent; }
+.diagram-pillars .diagram-icon { width: 56px; height: 56px; }
+.diagram-pillars .diagram-node-copy { border-left: 1px solid #afbeb9; padding-left: 16px; }
+.diagram-pillars .topic-title { font-size: 19px; }
+.diagram-pillars .topic-deck { font-size: 15px; }
+.diagram-tradeoffs { gap: 7px; }
+.diagram-tradeoffs .diagram-node { display: grid; grid-template-columns: minmax(0,1fr) 52px minmax(0,1fr); text-align: center; padding: 13px 35px; background: #efeee7; min-height: 62px; }
+.diagram-tradeoffs .diagram-node::before { content: ""; width: 6px; background: var(--node-accent); position: absolute; left: 0; top: 9px; bottom: 9px; border-radius: 3px; }
+.trade-side { font-size: 20px; line-height: 1.5; font-weight: 650; }
+.trade-arrow { font-size: 34px; color: var(--muted); line-height: 1; }
+.diagram-tradeoffs .diagram-node:hover, .diagram-tradeoffs .diagram-node[aria-expanded="true"] { background: #e5edf4; }
+
+/* A continuous timeline, with visible eras, symbols, and representative systems. */
+.diagram-timeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.diagram-timeline .diagram-node { flex-direction: column; align-items: flex-start; border-radius: 0; border-right: 1px solid #c5ccca; padding: 22px 20px 32px; }
+.diagram-timeline .diagram-node:last-child { border-right-color: transparent; }
+.diagram-timeline .diagram-icon { width: 72px; height: 72px; margin: 14px 0 20px; }
+.diagram-timeline .topic-tag { font-size: 17px; margin-bottom: 7px; }
+.timeline-examples { display: block; font-size: 15px; line-height: 1.6; color: var(--teal); margin-top: 20px; }
+.diagram-timeline .diagram-node::after { content: ""; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--blue); }
+.diagram-timeline .diagram-node::before { content: ""; position: absolute; bottom: -6px; left: 24px; width: 14px; height: 14px; border: 2px solid var(--blue); background: var(--paper); border-radius: 50%; z-index: 1; }
+
+/* Five visible category columns, then concrete architecture/oversight examples. */
+.diagram-axes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.diagram-axes .diagram-node { flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 16px; border-right: 1px solid #c1c8c5; border-radius: 0; }
+.diagram-axes .diagram-node:last-child { border-right-color: transparent; }
+.diagram-axes .diagram-icon { width: 48px; height: 48px; }
+.diagram-axes .topic-tag { display: none; }
+.diagram-axes .topic-title { font-size: 18px; min-height: 54px; color: var(--node-accent); }
+.axis-values { display: block; border-top: 1px solid #aebbb7; padding-top: 12px; margin-top: 10px; }
+.axis-values > span { display: block; font-size: 16px; line-height: 1.8; padding-left: 12px; position: relative; }
+.axis-values > span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--node-accent); position: absolute; left: 0; top: 11px; }
+.axis-boundary { margin: 18px auto 0; display: flex; align-items: center; justify-content: center; gap: 16px; color: #a7502c; font-size: 20px; font-weight: 650; }
+.axis-boundary::before, .axis-boundary::after { content: ""; width: 15%; height: 16px; border-bottom: 2px solid #bd704d; }
+.axis-boundary::before { border-left: 2px solid #bd704d; border-radius: 0 0 0 12px; }
+.axis-boundary::after { border-right: 2px solid #bd704d; border-radius: 0 0 12px 0; }
+.taxonomy-examples { margin-top: 28px; padding-top: 24px; border-top: 1px solid #b8c2bf; }
+.taxonomy-examples h4 { font-size: 20px; margin: 0 0 18px; }
+.taxonomy-example-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.taxonomy-example { border: 1px solid #75939a; border-radius: 6px; padding: 16px; display: grid; gap: 12px; font-size: 16px; line-height: 1.6; }
+.taxonomy-example strong { color: var(--teal); font-size: 19px; border-bottom: 1px solid #c3cecb; padding-bottom: 8px; }
+.taxonomy-example small { font-size: 15px; }
+.taxonomy-example:hover { background: #eaf0f1; border-color: var(--blue); }
+
+/* Evidence stays a visual comparison; metric definitions open underneath. */
+.figure-explorer[data-theme="evidence"] .diagram-groups, .figure-explorer[data-theme="outlook"] .diagram-groups { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 30px; }
+.figure-explorer[data-theme="evidence"] .explorer-group + .explorer-group, .figure-explorer[data-theme="outlook"] .explorer-group + .explorer-group { margin-top: 0; }
+.diagram-evidence .diagram-node { border-bottom: 1px solid #c2cac8; border-radius: 0; padding: 24px 18px; min-height: 172px; align-items: flex-start; }
+.diagram-evidence .diagram-icon { width: 52px; height: 52px; margin-top: 10px; }
+.diagram-evidence .topic-tag { font-size: 37px; letter-spacing: -.04em; line-height: 1.25; margin-bottom: 10px; }
+.diagram-evidence .topic-title { font-size: 19px; }
+.diagram-evidence .topic-deck { font-size: 15px; }
+
+/* Protocol layers and research directions retain the original side-by-side map. */
+.diagram-stack { gap: 26px; }
+.diagram-stack .diagram-node { padding: 20px; background: #e5edf8; min-height: 120px; border-radius: 7px; }
+.diagram-stack .diagram-node:nth-child(1) { background: #f8e9de; }
+.diagram-stack .diagram-node:nth-child(3) { background: #e3f0ed; }
+.diagram-stack .diagram-node:not(:last-child)::after { content: "↕"; position: absolute; left: calc(50% - 8px); bottom: -29px; color: var(--teal); font-size: 24px; line-height: 1; }
+.diagram-stack .diagram-node-copy { flex: 1; display: grid; grid-template-columns: auto minmax(0,1fr); column-gap: 12px; padding-left: 18px; border-left: 1px solid #9bb2be; }
+.diagram-stack .topic-tag { margin: 3px 0 0; font-size: 18px; }
+.diagram-stack .topic-deck { grid-column: 1 / -1; }
+.diagram-outlook { gap: 10px; }
+.diagram-outlook .diagram-node { background: #e7edf7; border-radius: 7px; padding: 17px 34px 17px 20px; min-height: 74px; }
+.diagram-outlook .diagram-node:nth-child(3n+2) { background: #e2efeb; }
+.diagram-outlook .diagram-node:nth-child(3n) { background: #f6e8de; }
+.diagram-outlook .diagram-icon { width: 32px; height: 32px; }
+.diagram-outlook .diagram-node-copy { display: flex; gap: 12px; align-items: center; }
+.diagram-outlook .topic-tag { margin: 0; font-size: 16px; }
+.diagram-outlook .topic-title { font-size: 18px; }
+.diagram-outlook .topic-deck { display: none; }
+.diagram-footnote { margin-top: 26px; padding-top: 16px; border-top: 1px solid #b9c3c0; font-size: 16px; color: var(--muted); }
+.diagram-corpus { grid-template-columns: repeat(4,minmax(0,1fr)); border-block: 1px solid #c1c8c5; }
+.diagram-corpus .diagram-node { gap: 14px; padding: 20px 16px; border-right: 1px solid #c1c8c5; border-radius: 0; }
+.diagram-corpus .diagram-node:last-child { border-right-color: transparent; }
+.diagram-corpus .diagram-icon { width: 40px; height: 40px; }
+.diagram-corpus .topic-tag { font-size: 27px; }
+.diagram-corpus .topic-title { font-size: 17px; }
+.diagram-corpus .topic-deck { font-size: 15px; }
+.diagram-map { grid-template-columns: repeat(2,minmax(0,1fr)); border-block: 1px solid #c1c8c5; }
+.diagram-map .diagram-node:first-child { border-right: 1px solid #c1c8c5; border-radius: 0; }
+.diagram-map .topic-tag { display: none; }
+
+@media (max-width: 1100px) {
+  .hero-workflow { padding: 22px; }
+  .hero-workflow .art-topline { flex-wrap: wrap; }
+  .workflow-steps { gap: 12px; }
+  .workflow-steps summary { padding: 16px; }
+  .figure-explorer { padding: 26px; }
+  .figure-topline { align-items: flex-start; flex-direction: column; }
+  .diagram-pillars .diagram-node { flex-direction: column; align-items: flex-start; }
+  .diagram-pillars .diagram-node-copy { border: 0; padding: 0; }
+  .diagram-axes .diagram-node { padding-inline: 12px; }
+  .diagram-axes .topic-title { font-size: 17px; }
+  .axis-values > span { font-size: 15px; }
+  .diagram-corpus .diagram-node { flex-direction: column; align-items: flex-start; }
+  .diagram-corpus .topic-tag { font-size: 25px; }
+}
+@media (max-width: 800px) {
+  .diagram-axes { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px 0; }
+  .diagram-axes .topic-title { min-height: 0; }
+  .diagram-timeline { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 25px; }
+  .taxonomy-example-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .figure-explorer[data-theme="evidence"] .diagram-groups, .figure-explorer[data-theme="outlook"] .diagram-groups { grid-template-columns: minmax(0,1fr); }
+  .diagram-stack .diagram-node { min-height: 100px; }
+  .diagram-evidence .diagram-node { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .figure-explorer { padding: 24px 16px; }
+  .explorer-heading { padding-left: 14px; }
+  .explorer-heading h3 { font-size: 25px; }
+  .explorer-heading p { font-size: 16px; }
+  .explorer-group-title { font-size: 18px; gap: 10px; }
+  .group-number { width: 29px; height: 25px; font-size: 14px; }
+  .diagram-pillars { grid-template-columns: minmax(0,1fr); }
+  .diagram-pillars .diagram-node { flex-direction: row; align-items: center; min-height: 110px; padding: 18px 10px; border-right: 0; border-bottom: 1px solid #c1c8c5; gap: 16px; }
+  .diagram-pillars .diagram-node:nth-last-child(-n+3) { border-bottom: 1px solid #c1c8c5; }
+  .diagram-pillars .diagram-node:last-child { border-bottom: 0; }
+  .diagram-pillars .diagram-icon { width: 46px; height: 46px; }
+  .diagram-pillars .diagram-node-copy { border-left: 1px solid #b6c2bc; padding-left: 14px; padding-right: 6px; }
+  .diagram-pillars .topic-title { font-size: 18px; }
+  .diagram-tradeoffs .diagram-node { padding: 14px 20px 14px 14px; grid-template-columns: minmax(0,1fr) 26px minmax(0,1fr); gap: 10px; }
+  .trade-side { font-size: 17px; }
+  .trade-arrow { font-size: 25px; }
+  .diagram-tradeoffs .expand-mark { width: 16px; height: 16px; font-size: 14px; top: 5px; right: 4px; }
+  .diagram-axes { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .diagram-axes .diagram-node { padding: 14px 10px; }
+  .diagram-axes .topic-title { font-size: 18px; }
+  .axis-values > span { font-size: 15px; }
+  .axis-boundary { font-size: 17px; gap: 8px; }
+  .diagram-corpus { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .diagram-corpus .diagram-node { padding: 18px 12px; border-bottom: 1px solid #c1c8c5; }
+  .diagram-map { grid-template-columns: minmax(0,1fr); }
+  .diagram-map .diagram-node { padding: 20px 8px; }
+  .diagram-map .diagram-node:first-child { border-right: 0; border-bottom: 1px solid #c1c8c5; }
+  .diagram-timeline { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .diagram-timeline .diagram-node { flex-direction: row; gap: 20px; padding: 26px 14px; border-right: 0; border-left: 2px solid var(--blue); margin-left: 5px; }
+  .diagram-timeline .diagram-node::after { display: none; }
+  .diagram-timeline .diagram-node::before { top: 34px; left: -8px; bottom: auto; }
+  .diagram-timeline .diagram-icon { width: 44px; height: 44px; margin-top: 5px; }
+  .diagram-timeline .topic-title { font-size: 19px; }
+  .timeline-examples { margin-top: 12px; }
+  .diagram-detail { padding: 20px; }
+  .diagram-detail h5 { font-size: 19px; }
+  .diagram-detail p { font-size: 17px; }
+  .diagram-stack .diagram-node { padding: 18px 14px; gap: 12px; }
+  .diagram-stack .diagram-icon { width: 42px; height: 42px; }
+  .diagram-stack .topic-title { font-size: 19px; }
+  .diagram-stack .topic-deck { font-size: 15px; }
+  .diagram-outlook .diagram-node { padding-left: 14px; gap: 10px; }
+  .diagram-outlook .topic-title { font-size: 17px; }
+  .diagram-outlook .topic-tag { display: none; }
+  .diagram-evidence .diagram-node { gap: 14px; padding-inline: 10px; }
+  .diagram-evidence .topic-tag { font-size: 31px; }
+  .diagram-evidence .diagram-icon { width: 42px; height: 42px; }
+  .figure-controls { gap: 8px; }
+  #figure-language { flex-basis: 100%; }
+  .figure-controls .enlarge-inline { padding-inline: 10px; font-size: 14px; }
+  .figure-controls .figure-step-group { margin-left: auto; }
+  .figure-step-group { gap: 3px; padding-inline: 3px; }
+  .figure-step-group button { width: 32px; }
+  .hero-workflow h2, html[data-lang="zh"] .hero-workflow h2 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .expand-mark, .diagram-node { transition: none; } }

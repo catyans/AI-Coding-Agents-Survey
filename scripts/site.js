@@ -33,7 +33,7 @@
       language: "zh",
       en: [
         "From completion to ecosystems (2021–Feb 2026)",
-        "Four overlapping phases show shifting focus—not one-way replacement. (Chart annotated in Chinese; English takeaways below.)",
+        "Four overlapping phases show shifting focus—not one-way replacement.",
         [
           "2021–2024: Inline completion (Codex, Copilot) expanded into conversational synthesis (ChatGPT).",
           "2024–2026.02: Repository-scale agents (SWE-agent, OpenHands, Claude Code) met protocol & IDE integration (MCP, Xcode 26.3).",
@@ -56,7 +56,7 @@
       language: "zh",
       en: [
         "Five dimensions, independent risk boundaries",
-        "Each system takes exactly one primary value per axis; opaque commercial internals stay explicitly undisclosed. (Chart in Chinese; English takeaways below.)",
+        "Each system takes exactly one primary value per axis; opaque commercial internals stay explicitly undisclosed.",
         [
           "Five orthogonal axes: Interaction, Architecture, Deployment, Orchestration, and Human Oversight.",
           "Same architecture, different oversight: Cursor / Claude Code / Aider are approval-gated, while SWE-agent / AutoCodeRover review at completion.",
@@ -79,7 +79,7 @@
       language: "zh",
       en: [
         "Capability is a systems question, not just model scale",
-        "Six technical pillars and five engineering trade-offs connect base models, repository context, tool interfaces, and control loops. (Chart in Chinese.)",
+        "Six technical pillars and five engineering trade-offs connect base models, repository context, tool interfaces, and control loops.",
         [
           "Six pillars: FIM/diff editing, repo-level context (RAG + Repo Maps), planning (ReAct/ACE), tool interfaces (ACI/MCP/A2A), multi-agent coordination, and test feedback.",
           "Core trade-offs: RAG vs. long context, single vs. multi-agent, and autonomous loops vs. fixed pipelines (Agentless).",
@@ -102,7 +102,7 @@
       language: "zh",
       en: [
         "Read productivity claims and benchmark scores in context",
-        "Separating capability, trust, and task completion exposes critical blind spots across 14 audited benchmarks. (Chart in Chinese.)",
+        "Separating capability, trust, and task completion exposes critical blind spots across 14 audited benchmarks.",
         [
           "Productivity paradox: 84% use/plan to use AI yet 46% distrust accuracy; Peng et al. saw +55% speed on a bounded task while METR measured +19% time for experienced maintainers.",
           "Evaluation turning point: 0 / 14 benchmarks assess human collaboration; SWE-bench Verified hit test-defect & exposure limits at 80.9% (Feb 2026).",
@@ -125,7 +125,7 @@
       language: "zh",
       en: [
         "Toward a verifiable, governable agent ecosystem",
-        "A candidate four-layer interoperability stack and seven open research directions for the next five years. (Chart in Chinese.)",
+        "A candidate four-layer interoperability stack and seven open research directions for the next five years.",
         [
           "Four-layer analytical hypothesis: Tool Access (MCP) → Agent Collaboration (A2A) → Orchestration → Governance & Security (not yet a settled standard).",
           "Systems & safety agenda: Long-horizon persistent state, protocol formalization, compositional permission security, and formal verification.",
@@ -172,30 +172,182 @@
   let architecture = "all";
   let citationFormat = "bibtex";
   let toastTimer;
+  const explorerData = window.surveyExplorerData;
+  const openTopics = new Set();
+  const translated = (pair) => pair[language === "zh" ? 1 : 0];
 
   const figureTabs = [...document.querySelectorAll("[data-figure]")];
   const systemRows = [...document.querySelectorAll("tbody tr[data-architecture]")];
   const dialog = $("figure-dialog");
   const localize = (en, zh) => (language === "zh" ? zh : en);
 
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function updateExpandControl() {
+    const nodes = [...$("figure-explorer").querySelectorAll("[data-topic]")];
+    const allOpen = nodes.length > 0 && nodes.every((node) => node.getAttribute("aria-expanded") === "true");
+    $("figure-expand-all").textContent = allOpen
+      ? localize("Collapse all", "收起全部")
+      : localize("Expand all", "展开全部");
+  }
+
+  function renderExplorer() {
+    const data = explorerData[activeFigure];
+    const diagrams = window.surveyDiagram;
+    const root = $("figure-explorer");
+    root.dataset.theme = data.id;
+    const fragment = document.createDocumentFragment();
+    const heading = element("div", "explorer-heading");
+    const title = element("h3", "", translated(data.title));
+    title.id = "explorer-title";
+    heading.append(title, element("p", "", translated(data.intro)));
+    fragment.append(heading);
+    const groups = element("div", "diagram-groups");
+    diagrams.groups(data).forEach((group, groupIndex) => {
+      const section = element("section", "explorer-group explorer-group-" + group.layout);
+      const groupTitle = element("h4", "explorer-group-title");
+      groupTitle.id = "explorer-group-" + groupIndex;
+      groupTitle.append(element("span", "group-number", String(groupIndex + 1).padStart(2, "0")), element("span", "", translated(group.title)));
+      section.setAttribute("aria-labelledby", groupTitle.id);
+      const grid = element("div", "diagram-grid diagram-" + group.layout);
+      const panels = element("div", "diagram-details");
+      const entries = [];
+      function refreshDetails() {
+        panels.replaceChildren();
+        entries.forEach(({ item, key, node, panelId }) => {
+          const open = openTopics.has(key);
+          node.setAttribute("aria-expanded", String(open));
+          // Keep a real, hidden target for every aria-controls reference.
+          const panel = element("article", "diagram-detail");
+          panel.id = panelId;
+          panel.hidden = !open;
+          if (open) {
+            const panelTitle = element("h5", "", translated(item.title));
+            panelTitle.id = panelId + "-title";
+            panel.setAttribute("aria-labelledby", panelTitle.id);
+            const close = element("button", "detail-close", "×");
+            close.type = "button";
+            close.setAttribute("aria-label", localize("Close details: ", "收起详情：") + translated(item.title));
+            close.addEventListener("click", () => {
+              openTopics.delete(key);
+              refreshDetails();
+              node.focus({ preventScroll: true });
+            });
+            const source = element("a", "topic-source", localize("Read the paper · §", "论文出处 · §") + item.source + " ↗");
+            source.href = "https://doi.org/10.1007/s41019-026-00371-9";
+            source.target = "_blank";
+            source.rel = "noopener";
+            panel.append(panelTitle, close, element("p", "", translated(item.body)), source);
+          }
+          panels.append(panel);
+        });
+        updateExpandControl();
+        scheduleReadingUpdate();
+      }
+      group.items.forEach((item, itemIndex) => {
+        const key = data.id + ":" + groupIndex + ":" + item.id;
+        const panelId = "detail-" + data.id + "-" + groupIndex + "-" + item.id;
+        const node = element("button", "diagram-node");
+        node.type = "button";
+        node.dataset.topic = key;
+        node.setAttribute("aria-controls", panelId);
+        node.style.setProperty("--node-accent", ["#315be8", "#2e7270", "#b45e35"][itemIndex % 3]);
+        if (group.layout === "tradeoffs") {
+          const sides = translated(item.title).split(" ↔ ");
+          node.append(element("strong", "trade-side", sides[0]));
+          const arrow = element("span", "trade-arrow", "⟷");
+          arrow.setAttribute("aria-hidden", "true");
+          node.append(arrow, element("strong", "trade-side", sides[1]));
+        } else {
+          node.append(diagrams.icon(item.id));
+          const copy = element("span", "diagram-node-copy");
+          if (item.tag) copy.append(element("span", "topic-tag", Array.isArray(item.tag) ? translated(item.tag) : item.tag));
+          copy.append(element("strong", "topic-title", translated(item.title)));
+          if (group.layout === "axes") {
+            const values = element("span", "axis-values");
+            diagrams.axisValues[item.id][language === "zh" ? 1 : 0].forEach((value) => values.append(element("span", "", value)));
+            copy.append(values);
+          } else {
+            copy.append(element("span", "topic-deck", translated(item.summary)));
+          }
+          if (group.layout === "timeline") copy.append(element("span", "timeline-examples", diagrams.examples[item.id]));
+          node.append(copy);
+        }
+        const marker = element("span", "expand-mark", "+");
+        marker.setAttribute("aria-hidden", "true");
+        node.append(marker);
+        entries.push({ item, key, node, panelId });
+        node.addEventListener("click", () => {
+          const wasOpen = openTopics.has(key);
+          entries.forEach((entry) => openTopics.delete(entry.key));
+          if (!wasOpen) openTopics.add(key);
+          refreshDetails();
+          if (!wasOpen) $(panelId).scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+        });
+        grid.append(node);
+      });
+      section.append(groupTitle, grid, panels);
+      if (group.layout === "axes") {
+        const boundary = element("p", "axis-boundary", localize("Architecture ≠ Human oversight", "计算架构 ≠ 人工监督"));
+        section.append(boundary);
+      }
+      groups.append(section);
+      // The same refresh path handles individual nodes and the expand-all control.
+      section.addEventListener("refresh-details", refreshDetails);
+      refreshDetails();
+    });
+    fragment.append(groups);
+    if (data.id === "taxonomy") {
+      const examples = element("div", "taxonomy-examples");
+      examples.append(element("h4", "", localize("Same architecture, different oversight", "同一类架构，可以有不同监督方式")));
+      const exampleGrid = element("div", "taxonomy-example-grid");
+      [
+        ["fixed", "Fixed pipeline", "固定流水线", "Agentless", "Completion review", "完成后审查"],
+        ["single", "Single agent", "单智能体", "Cursor · Claude Code · Aider", "Approval-gated", "审批门控"],
+        ["single", "Single agent", "单智能体", "SWE-agent · AutoCodeRover", "Completion review", "完成后审查"],
+        ["multi", "Multi-agent", "多智能体", "MetaGPT · ChatDev", "Completion review", "完成后审查"]
+      ].forEach(([filter, en, zh, names, modeEn, modeZh]) => {
+        const link = element("a", "taxonomy-example");
+        link.href = "#taxonomy";
+        link.append(element("strong", "", localize(en, zh)), element("span", "", names), element("small", "", localize(modeEn, modeZh) + " ↘"));
+        link.addEventListener("click", () => filterSystems(filter));
+        exampleGrid.append(link);
+      });
+      examples.append(exampleGrid);
+      fragment.append(examples);
+    }
+    if (data.id === "outlook") fragment.append(element("p", "diagram-footnote", localize("The four layers are an analytical hypothesis, not an established industry standard.", "四层划分属于分析假说，仍需独立实证与标准化验证。")));
+    root.replaceChildren(fragment);
+    updateExpandControl();
+  }
+
+  function selectFigure(index, focusTab = false) {
+    showFigure(index, focusTab);
+    const url = new URL(location.href);
+    url.searchParams.set("figure", explorerData[activeFigure].id);
+    history.replaceState(null, "", url);
+    if (focusTab) figureTabs[activeFigure].scrollIntoView({ block: "nearest", inline: "nearest" });
+    scheduleReadingUpdate();
+  }
+
   function showFigure(index, focusTab = false) {
     activeFigure = (index + figures.length) % figures.length;
     const figure = figures[activeFigure];
     const [title, caption, points] = figure[language];
     const src = "assets/" + figure.file;
-    const img = $("active-figure");
-    img.src = src;
-    $("active-figure-source").srcset = src.replace(".png", ".jpg");
-    img.alt = title + ". " + caption;
-    $("figure-title").textContent = title;
+    $("figure-title").textContent = localize("Key takeaways", "要点回顾");
     $("figure-caption").textContent = caption;
-    $("figure-kicker").textContent = "FIG. " + String(activeFigure + 1).padStart(2, "0") + " / " + figure.label;
+    const sectionLabel = localize(figure.label, ["综述框架", "演进脉络", "五维分类", "技术与权衡", "实证与评测", "未来方向"][activeFigure]);
+    $("figure-kicker").textContent = String(activeFigure + 1).padStart(2, "0") + " / " + sectionLabel;
     $("figure-counter").textContent = (activeFigure + 1) + " / " + figures.length;
-    $("figure-language").textContent = figure.language === "en"
-      ? localize("ENGLISH CHART", "英文原图 · 附中文要点")
-      : localize("CHINESE CHART · EN NOTES", "中文图解");
+    $("figure-language").textContent = localize("INTERACTIVE", "交互导读");
     $("figure-download").href = src;
-    $("figure-enlarge").setAttribute("aria-label", localize("Enlarge: ", "高清放大：") + title);
+    $("figure-enlarge-btn").setAttribute("aria-label", localize("View original figure: ", "查看原图：") + title);
     $("figure-panel").setAttribute("aria-labelledby", "figure-tab-" + activeFigure);
 
     const list = $("figure-takeaways");
@@ -210,6 +362,7 @@
       tab.setAttribute("aria-selected", String(i === activeFigure));
       tab.tabIndex = i === activeFigure ? 0 : -1;
     });
+    renderExplorer();
     if (focusTab) figureTabs[activeFigure].focus();
   }
 
@@ -248,8 +401,9 @@
     document.querySelectorAll("[data-language]").forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.language === language));
     });
-    $("figure-prev").setAttribute("aria-label", localize("Previous figure", "上一张图"));
-    $("figure-next").setAttribute("aria-label", localize("Next figure", "下一张图"));
+    $("figure-prev").setAttribute("aria-label", localize("Previous theme", "上一个主题"));
+    $("figure-next").setAttribute("aria-label", localize("Next theme", "下一个主题"));
+    document.querySelector(".figure-tabs").setAttribute("aria-label", localize("Research themes", "研究主题"));
 
     if (remember) {
       try { localStorage.setItem("survey-language", language); } catch { /* Storage disabled. */ }
@@ -295,7 +449,7 @@
   });
 
   figureTabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => showFigure(index));
+    tab.addEventListener("click", () => selectFigure(index));
     tab.addEventListener("keydown", (event) => {
       let next;
       if (event.key === "ArrowRight") next = (index + 1) % figures.length;
@@ -304,15 +458,25 @@
       else if (event.key === "End") next = figures.length - 1;
       else return;
       event.preventDefault();
-      showFigure(next, true);
+      selectFigure(next, true);
     });
   });
 
-  $("figure-prev").addEventListener("click", () => showFigure(activeFigure - 1));
-  $("figure-next").addEventListener("click", () => showFigure(activeFigure + 1));
+  $("figure-prev").addEventListener("click", () => selectFigure(activeFigure - 1));
+  $("figure-next").addEventListener("click", () => selectFigure(activeFigure + 1));
+  $("figure-expand-all").addEventListener("click", () => {
+    const nodes = [...$("figure-explorer").querySelectorAll("[data-topic]")];
+    const open = !nodes.every((node) => node.getAttribute("aria-expanded") === "true");
+    nodes.forEach((node) => {
+      if (open) openTopics.add(node.dataset.topic);
+      else openTopics.delete(node.dataset.topic);
+    });
+    $("figure-explorer").querySelectorAll(".explorer-group").forEach((group) => group.dispatchEvent(new Event("refresh-details")));
+    updateExpandControl();
+  });
 
   document.querySelectorAll("[data-figure-jump]").forEach((link) => {
-    link.addEventListener("click", () => showFigure(Number(link.dataset.figureJump)));
+    link.addEventListener("click", () => selectFigure(Number(link.dataset.figureJump)));
   });
 
   document.querySelectorAll("[data-filter]").forEach((button) => {
@@ -337,13 +501,12 @@
     }
   }
 
-  $("figure-enlarge").addEventListener("click", openFigureDialog);
   $("figure-enlarge-btn").addEventListener("click", openFigureDialog);
 
   $("dialog-close").addEventListener("click", () => dialog.close());
   dialog.addEventListener("close", () => {
     document.body.style.overflow = "";
-    $("figure-enlarge").focus();
+    $("figure-enlarge-btn").focus();
   });
   dialog.addEventListener("click", (event) => {
     if (event.target !== dialog) return;
@@ -392,11 +555,16 @@
   addEventListener("load", scheduleReadingUpdate);
 
   const requested = new URLSearchParams(location.search).get("lang");
+  document.querySelectorAll(".workflow-steps summary").forEach((step, index) => {
+    step.prepend(window.surveyDiagram.icon(["database", "tree", "feedback", "person"][index]));
+  });
   let stored;
   try { stored = localStorage.getItem("survey-language"); } catch { /* Keep default. */ }
   const preferred = [requested, stored].find((value) => value === "en" || value === "zh");
   const initialLanguage = preferred || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");
-  activeFigure = initialLanguage === "zh" ? 1 : 0;
+  const requestedFigure = new URLSearchParams(location.search).get("figure");
+  const figureIndex = explorerData.findIndex((figure) => figure.id === requestedFigure);
+  activeFigure = figureIndex >= 0 ? figureIndex : 0;
   setCitationFormat("bibtex");
   setLanguage(initialLanguage);
   updateReadingPosition();
