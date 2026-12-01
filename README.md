@@ -19,11 +19,12 @@
 
 **Yanshu Wang**, **Chenfeng Yang**, **Shuyang Hou**, **Xinye Xu**, **Bin Cui**, **Yanbing Jiang**, **Tong Yang**<sup>*</sup>
 
-Peking University, Beijing, China  
+Peking University, Beijing, China · Zhejiang University, Hangzhou, China<br>
 <sup>*</sup> Corresponding Author: `yangtong@pku.edu.cn` &nbsp;|&nbsp; First Author: `yanshuwang@pku.edu.cn`
 
 *Published online in Springer Nature **Data Science and Engineering** on November 13, 2026.*
 
+[Published PDF · 30 pages](papers/ai-coding-agents-survey-published.pdf) &nbsp;·&nbsp;
 [Paper (SpringerLink)](https://link.springer.com/article/10.1007/s41019-026-00371-9) &nbsp;·&nbsp;
 [DOI Record](https://doi.org/10.1007/s41019-026-00371-9) &nbsp;·&nbsp;
 [Evidence Corpus (CSV)](data/evidence-corpus.csv) &nbsp;·&nbsp;

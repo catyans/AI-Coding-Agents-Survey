@@ -47,7 +47,7 @@ window.surveyExplorerData = (() => {
     {
       id: "taxonomy",
       title: ["Five questions to describe a coding system", "用五个问题描述一个编程系统"],
-      intro: ["Architecture and human oversight are separate dimensions. Expand an axis to see its coding rule.", "架构与人工监督分别判断。点开每个维度，查看分类时具体问什么。"],
+      intro: ["Architecture and human oversight are separate dimensions. Expand an axis to see its coding rule.", "架构与人工监督分别判断。浏览每个维度，查看分类时具体问什么。"],
       groups: [group(["One primary value per dimension", "每个维度取一个主值"], "axes", [
         topic("interaction", ["Interaction paradigm", "交互范式"], ["What unit of work does the user hand over?", "用户交给系统的是多大的工作单元？"],
           ["Values range from completion and conversational responses to bounded agentic tasks and a lifecycle-wide target. The last category describes intended scope, not verified end-to-end reliability. A product name containing “autonomous” does not determine its category.", "从代码补全、对话回答，到有边界的多步智能体任务，再到全生命周期目标。最后一类描述的是目标范围，而非已验证的端到端可靠性。产品名称中的“自主”不决定其分类。"], "3.1–3.2", "01"),
@@ -64,7 +64,7 @@ window.surveyExplorerData = (() => {
     {
       id: "engineering",
       title: ["Capability comes from the whole system", "能力来自整个系统"],
-      intro: ["Explore six technical pillars, then compare the design choices they introduce.", "点开六项技术，了解它们解决什么问题；再展开下方的工程取舍，比较各自的代价。"],
+      intro: ["Explore six technical pillars, then compare the design choices they introduce.", "浏览六项技术，了解它们解决什么问题；再对照下方的工程取舍，比较各自的代价。"],
       groups: [
         group(["Six technical pillars", "六大技术支柱"], "pillars", [
           topic("editing", ["Code understanding & editing", "代码理解与编辑"], ["FIM · structured diffs · targeted patches", "FIM 填充 · Diff 补丁 · 局部修改"],
@@ -116,7 +116,7 @@ window.surveyExplorerData = (() => {
     {
       id: "outlook",
       title: ["Questions for the next generation of agents", "下一代编程智能体，需要回答什么？"],
-      intro: ["Seven open research directions. Expand each to see what would need to be tested.", "七个开放研究方向。点开后查看具体研究问题与需要验证的内容。"],
+      intro: ["Seven open research directions. Expand each to see what would need to be tested.", "七个开放研究方向。逐项查看具体研究问题与需要验证的内容。"],
       groups: [group(["From system state to human collaboration", "从系统状态到人机协作"], "outlook", [
         topic("state", ["Long-horizon state", "长周期任务与持久状态"], ["Keep progress coherent across sessions.", "跨会话保持一致的任务进度。"],
           ["How can a system preserve useful state without accumulating stale context? How can it detect an early planning error before it compounds? Evaluation must include dependent changes and recovery across sessions, beyond isolated issue resolution.", "如何保留有用状态，同时避免过期上下文不断积累？怎样在早期规划错误扩大前发现并纠正？评测需要覆盖跨会话的依赖修改与失败恢复，而不只是孤立 Issue。"], "10.1", "01"),

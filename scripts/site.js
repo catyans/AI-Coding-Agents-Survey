@@ -180,6 +180,7 @@
   const systemRows = [...document.querySelectorAll("tbody tr[data-architecture]")];
   const dialog = $("figure-dialog");
   const localize = (en, zh) => (language === "zh" ? zh : en);
+  const preview = window.createDiagramPreview({ translate: translated, localize, isExpanded: key => openTopics.has(key) });
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -198,6 +199,7 @@
 
   function renderExplorer() {
     const data = explorerData[activeFigure];
+    const previewSnapshot = preview.beginRender(data.id);
     const diagrams = window.surveyDiagram;
     const root = $("figure-explorer");
     root.dataset.theme = data.id;
@@ -222,6 +224,7 @@
         entries.forEach(({ item, key, node, panelId }) => {
           const open = openTopics.has(key);
           node.setAttribute("aria-expanded", String(open));
+          node.setAttribute("aria-controls", open ? panelId : "topic-preview");
           // Keep a real, hidden target for every aria-controls reference.
           const panel = element("article", "diagram-detail");
           panel.id = panelId;
@@ -239,7 +242,7 @@
               node.focus({ preventScroll: true });
             });
             const source = element("a", "topic-source", localize("Read the paper · §", "论文出处 · §") + item.source + " ↗");
-            source.href = "https://doi.org/10.1007/s41019-026-00371-9";
+            source.href = "papers/ai-coding-agents-survey-published.pdf";
             source.target = "_blank";
             source.rel = "noopener";
             panel.append(panelTitle, close, element("p", "", translated(item.body)), source);
@@ -255,16 +258,23 @@
         const node = element("button", "diagram-node");
         node.type = "button";
         node.dataset.topic = key;
+        node.dataset.item = item.id;
         node.setAttribute("aria-controls", panelId);
         node.style.setProperty("--node-accent", ["#315be8", "#2e7270", "#b45e35"][itemIndex % 3]);
         if (group.layout === "tradeoffs") {
           const sides = translated(item.title).split(" ↔ ");
-          node.append(element("strong", "trade-side", sides[0]));
+          const tradeIcons = [["database", "book"], ["person", "team"], ["tree", "layers"], ["code", "shield"], ["chip", "terminal"]][itemIndex];
+          const left = element("span", "trade-side");
+          left.append(diagrams.icon(tradeIcons[0]), element("strong", "", sides[0]));
+          node.append(left);
           const arrow = element("span", "trade-arrow", "⟷");
           arrow.setAttribute("aria-hidden", "true");
-          node.append(arrow, element("strong", "trade-side", sides[1]));
+          const right = element("span", "trade-side");
+          right.append(diagrams.icon(tradeIcons[1]), element("strong", "", sides[1]));
+          node.append(arrow, right, element("span", "trade-note", translated(item.summary)));
         } else {
-          node.append(diagrams.icon(item.id));
+          const art = ["pillars", "timeline", "map"].includes(group.layout) && window.surveyArt.scene(item.id);
+          node.append(art || diagrams.icon(item.id));
           const copy = element("span", "diagram-node-copy");
           if (item.tag) copy.append(element("span", "topic-tag", Array.isArray(item.tag) ? translated(item.tag) : item.tag));
           copy.append(element("strong", "topic-title", translated(item.title)));
@@ -282,13 +292,7 @@
         marker.setAttribute("aria-hidden", "true");
         node.append(marker);
         entries.push({ item, key, node, panelId });
-        node.addEventListener("click", () => {
-          const wasOpen = openTopics.has(key);
-          entries.forEach((entry) => openTopics.delete(entry.key));
-          if (!wasOpen) openTopics.add(key);
-          refreshDetails();
-          if (!wasOpen) $(panelId).scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-        });
+        preview.bind(node, item, key, groupIndex);
         grid.append(node);
       });
       section.append(groupTitle, grid, panels);
@@ -323,6 +327,7 @@
     }
     if (data.id === "outlook") fragment.append(element("p", "diagram-footnote", localize("The four layers are an analytical hypothesis, not an established industry standard.", "四层划分属于分析假说，仍需独立实证与标准化验证。")));
     root.replaceChildren(fragment);
+    preview.finishRender(previewSnapshot);
     updateExpandControl();
   }
 
@@ -465,6 +470,7 @@
   $("figure-prev").addEventListener("click", () => selectFigure(activeFigure - 1));
   $("figure-next").addEventListener("click", () => selectFigure(activeFigure + 1));
   $("figure-expand-all").addEventListener("click", () => {
+    preview.close();
     const nodes = [...$("figure-explorer").querySelectorAll("[data-topic]")];
     const open = !nodes.every((node) => node.getAttribute("aria-expanded") === "true");
     nodes.forEach((node) => {
@@ -488,6 +494,7 @@
   });
 
   function openFigureDialog() {
+    preview.close();
     const figure = figures[activeFigure];
     $("dialog-image").src = "assets/" + figure.file;
     $("dialog-image").alt = figure[language][0] + ". " + figure[language][1];
@@ -556,7 +563,7 @@
 
   const requested = new URLSearchParams(location.search).get("lang");
   document.querySelectorAll(".workflow-steps summary").forEach((step, index) => {
-    step.prepend(window.surveyDiagram.icon(["database", "tree", "feedback", "person"][index]));
+    step.prepend(window.surveyArt.scene(["context", "planning", "feedback", "collaboration"][index]));
   });
   let stored;
   try { stored = localStorage.getItem("survey-language"); } catch { /* Keep default. */ }

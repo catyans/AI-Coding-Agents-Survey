@@ -16,11 +16,13 @@
 
 **[访问中英文交互项目主页](https://catyans.github.io/AI-Coding-Agents-Survey/)**
 
+**[正式发表版 PDF · 30 页](papers/ai-coding-agents-survey-published.pdf)**
+
 ---
 
 **Yanshu Wang**, **Chenfeng Yang**, **Shuyang Hou**, **Xinye Xu**, **Bin Cui**, **Yanbing Jiang**, **Tong Yang**<sup>*</sup>
 
-北京大学（Peking University）  
+北京大学（Peking University） · 浙江大学（Zhejiang University）<br>
 <sup>*</sup> 通讯作者：`yangtong@pku.edu.cn` &nbsp;|&nbsp; 第一作者：`yanshuwang@pku.edu.cn`
 
 *论文已于 2026 年 11 月 13 日正式在线发表于 Springer Nature 旗下期刊 **Data Science and Engineering**（开放获取 CC BY 4.0）。*
