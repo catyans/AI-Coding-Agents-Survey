@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cover_banner.png" alt="From Code Completion to Agentic Development — Survey Banner" width="100%" />
+<img src="assets/cover-editorial.png" alt="From Code Completion to Agentic Development — Survey Banner" width="100%" />
 
 # From Code Completion to Agentic Development
 ### A Survey of AI Coding Agents, Ecosystems, and Evolving Software Engineering Practice
@@ -17,9 +17,9 @@
 
 ---
 
-**Yanshu Wang**<sup>1</sup>, **Chenfeng Yang**<sup>2</sup>, **Shuyang Hou**<sup>1</sup>, **Xinye Xu**<sup>1</sup>, **Bin Cui**<sup>1</sup>, **Yanbing Jiang**<sup>1</sup>, **Tong Yang**<sup>1,*</sup>
+**Yanshu Wang**, **Chenfeng Yang**, **Shuyang Hou**, **Xinye Xu**, **Bin Cui**, **Yanbing Jiang**, **Tong Yang**<sup>*</sup>
 
-<sup>1</sup> Peking University, Beijing, China &nbsp;|&nbsp; <sup>2</sup> Zhejiang University, Hangzhou, China  
+Peking University, Beijing, China  
 <sup>*</sup> Corresponding Author: `yangtong@pku.edu.cn` &nbsp;|&nbsp; First Author: `yanshuwang@pku.edu.cn`
 
 *Published online in Springer Nature **Data Science and Engineering** on November 13, 2026.*
@@ -49,7 +49,7 @@ Large language models have extended software-development assistance from token-l
 This structured scoping survey covers literature, systems, and dated industry context through **28 February 2026**, providing an auditable, evidence-calibrated synthesis across technical architectures, commercial ecosystems, developer workflows, benchmarks, governance risks, and open research directions.
 
 <div align="center">
-  <img src="assets/survey_overview_en.png" alt="Survey Architecture and Five-Dimensional Taxonomy" width="100%" />
+  <img src="assets/overview-editorial.png" alt="Survey Architecture and Five-Dimensional Taxonomy" width="100%" />
   <br />
   <sub><em>Figure: Survey scope, corpus rigor, five-dimensional taxonomy (decoupling computational architecture from human oversight), and core analytical pillars.</em></sub>
 </div>
@@ -231,8 +231,8 @@ We audit **14 representative benchmarks** across execution grounding, repository
 ├── index.html                       # Optional GitHub Pages bilingual project website
 ├── LICENSE                          # CC BY 4.0 (content/data) & MIT (scripts)
 ├── assets/                          # Editorial banner and bilingual infographics
-│   ├── cover_banner.png
-│   ├── survey_overview_en.png
+│   ├── cover-editorial.png
+│   ├── overview-editorial.png
 │   └── fig1..fig5_*.png
 └── data/                            # Machine-readable ledgers & audit scripts from R2
     ├── discovery_counts.json        # Database discovery counts (arXiv, S2, DBLP)

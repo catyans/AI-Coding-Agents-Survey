@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cover_banner.png" alt="从代码补全到智能体开发 — 综述主视觉" width="100%" />
+<img src="assets/cover-editorial.png" alt="从代码补全到智能体开发 — 综述主视觉" width="100%" />
 
 # 从代码补全到智能体开发
 ### AI 编程智能体、生态系统与软件工程实践演进综述
@@ -18,9 +18,9 @@
 
 ---
 
-**Yanshu Wang**<sup>1</sup>, **Chenfeng Yang**<sup>2</sup>, **Shuyang Hou**<sup>1</sup>, **Xinye Xu**<sup>1</sup>, **Bin Cui**<sup>1</sup>, **Yanbing Jiang**<sup>1</sup>, **Tong Yang**<sup>1,*</sup>
+**Yanshu Wang**, **Chenfeng Yang**, **Shuyang Hou**, **Xinye Xu**, **Bin Cui**, **Yanbing Jiang**, **Tong Yang**<sup>*</sup>
 
-<sup>1</sup> 北京大学（Peking University） &nbsp;|&nbsp; <sup>2</sup> 浙江大学（Zhejiang University）  
+北京大学（Peking University）  
 <sup>*</sup> 通讯作者：`yangtong@pku.edu.cn` &nbsp;|&nbsp; 第一作者：`yanshuwang@pku.edu.cn`
 
 *论文已于 2026 年 11 月 13 日正式在线发表于 Springer Nature 旗下期刊 **Data Science and Engineering**（开放获取 CC BY 4.0）。*
@@ -50,7 +50,7 @@
 本综述系统覆盖截至 **2026 年 2 月 28 日** 的学术研究、代表性系统与带时间戳的产业证据，从技术原理、商业生态、开发者工作流、评测基准、治理风险与开放方向六个层面，提供一份**克制、透明、可审计**的全景研究参考。
 
 <div align="center">
-  <img src="assets/fig1_evolution_timeline.png" alt="AI编程演进全景图（2021–2026.02）" width="100%" />
+  <img src="assets/timeline-editorial.png" alt="AI编程演进全景图（2021–2026.02）" width="100%" />
   <br />
   <sub><em>图 1：AI 编程系统四阶段演进全景（2021–2026.02）——重心持续迁移，但四种交互模式长期并存，而非单向替代。</em></sub>
 </div>
@@ -94,7 +94,7 @@
 ## 五维分类法与 12 个代表系统重编码
 
 <div align="center">
-  <img src="assets/fig2_five_dim_taxonomy.png" alt="AI编程系统五维分类法与架构监督解耦" width="100%" />
+  <img src="assets/taxonomy-editorial.png" alt="AI编程系统五维分类法与架构监督解耦" width="100%" />
   <br />
   <sub><em>图 2：五维分类法框架及 12 个代表系统在“计算架构 × 人工监督”维度上的解耦示例。</em></sub>
 </div>
@@ -134,7 +134,7 @@
 ## 六大核心技术支柱与五大工程权衡
 
 <div align="center">
-  <img src="assets/fig3_tech_pillars_tradeoffs.png" alt="核心技术全景：六大支柱与五大工程权衡" width="100%" />
+  <img src="assets/technical-editorial.png" alt="核心技术全景：六大支柱与五大工程权衡" width="100%" />
   <br />
   <sub><em>图 3：AI 编程智能体的六大核心技术支柱与五大关键系统工程权衡。</em></sub>
 </div>
@@ -169,7 +169,7 @@
 ## 商业生态、工作流演进与生产力悖论
 
 <div align="center">
-  <img src="assets/fig4_productivity_eval_gap.png" alt="生产力悖论与评测体系拐点" width="100%" />
+  <img src="assets/evidence-editorial.png" alt="生产力悖论与评测体系拐点" width="100%" />
   <br />
   <sub><em>图 4：严格区分技术、商业与采用证据后的两大发现——生产力与信任悖论、评测基准盲区与 SWE-bench 拐点。</em></sub>
 </div>
@@ -211,7 +211,7 @@
 ## 开源治理警报、四层协议栈假说与七大未来方向
 
 <div align="center">
-  <img src="assets/fig5_four_layer_future.png" alt="未来演进蓝图：四层互操作协议栈与七大研究方向" width="100%" />
+  <img src="assets/future-editorial.png" alt="未来演进蓝图：四层互操作协议栈与七大研究方向" width="100%" />
   <br />
   <sub><em>图 5：互操作研究四层协议栈分析假说与七大开放研究方向。</em></sub>
 </div>
@@ -241,8 +241,8 @@
 ├── index.html                       # 可选：一键开启 GitHub Pages 的双语学术展示页
 ├── LICENSE                          # CC BY 4.0（文档与数据）& MIT（审计脚本）
 ├── assets/                          # 主视觉封面与全套信息图
-│   ├── cover_banner.png
-│   ├── survey_overview_en.png
+│   ├── cover-editorial.png
+│   ├── overview-editorial.png
 │   └── fig1..fig5_*.png
 └── data/                            # 论文配套机读账本与审计脚本
     ├── discovery_counts.json        # 三大数据库检索与去重计数
