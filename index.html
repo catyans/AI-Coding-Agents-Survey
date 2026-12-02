@@ -4,25 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From Code Completion to Agentic Development — AI Coding Agents Survey</title>
-  <meta name="description" content="An evidence-calibrated survey of AI coding agents: 18,261 discovery records, 154 graded sources, 5 orthogonal dimensions, 12 systems, and 14 audited benchmarks.">
+  <meta name="description" content="A survey of how AI coding agents work, how they compare, and their effects on software development. Covers 154 sources, 12 systems, and 14 benchmarks.">
   <meta name="theme-color" content="#f7f6f1">
   <link rel="canonical" href="https://catyans.github.io/AI-Coding-Agents-Survey/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="From Code Completion to Agentic Development">
-  <meta property="og:description" content="An evidence-based map of AI coding agents: 154 graded sources, 5 dimensions decoupling architecture from oversight, 12 systems, and 14 audited benchmarks.">
+  <meta property="og:description" content="Explore the research on AI coding agents: system design, developer productivity, and open questions, with interactive diagrams and the full paper.">
   <meta property="og:url" content="https://catyans.github.io/AI-Coding-Agents-Survey/">
   <meta property="og:image" content="https://catyans.github.io/AI-Coding-Agents-Survey/assets/overview-editorial.png">
   <meta property="og:image:alt" content="A visual map of the AI coding agents survey">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles/site.css?v=20261202-final">
-  <link rel="stylesheet" href="styles/explorer.css?v=20261202-final">
-  <script defer src="scripts/explorer-data.js?v=20261202-final"></script>
-  <script defer src="scripts/diagram-parts.js?v=20261202-final"></script>
-  <link rel="stylesheet" href="styles/diagram-polish.css?v=20261202-final">
-  <script defer src="scripts/diagram-art.js?v=20261202-final"></script>
-  <script defer src="scripts/diagram-interactions.js?v=20261202-final"></script>
-  <script defer src="scripts/site.js?v=20261202-final"></script>
+  <link rel="stylesheet" href="styles/site.css?v=20261202-copy">
+  <link rel="stylesheet" href="styles/explorer.css?v=20261202-copy">
+  <script defer src="scripts/explorer-data.js?v=20261202-copy"></script>
+  <script defer src="scripts/diagram-parts.js?v=20261202-copy"></script>
+  <link rel="stylesheet" href="styles/diagram-polish.css?v=20261202-copy">
+  <script defer src="scripts/diagram-art.js?v=20261202-copy"></script>
+  <script defer src="scripts/diagram-interactions.js?v=20261202-copy"></script>
+  <script defer src="scripts/site.js?v=20261202-copy"></script>
 </head>
 <body>
   <a class="skip-link" href="#main"><span class="en">Skip to research</span><span class="zh">跳转正文</span></a>
@@ -64,8 +64,8 @@
       <div class="hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">
-            <span class="en">An evidence-calibrated map of agentic coding</span>
-            <span class="zh">看清 AI 编程智能体的能力与边界</span>
+            <span class="en">A survey of AI coding agents</span>
+            <span class="zh">AI 编程智能体研究综述</span>
           </p>
           <h1 id="paper-title">
             <span class="en">From code completion<br>to <em>agentic development.</em></span>
@@ -76,8 +76,8 @@
             <span class="zh">AI 编程智能体、生态系统<br class="desktop-break">与软件工程实践演进综述</span>
           </p>
           <p class="hero-description">
-            <span class="en">How do coding agents work, how should we compare them, and when do they help? A survey of <strong>154 graded sources</strong> connects system design, developer productivity, and the questions still open.</span>
-            <span class="zh">编程智能体如何工作，系统之间该怎样比较，又在什么条件下能提高效率？我们整理了 <strong>154 个分级证据源</strong>，梳理系统设计、开发者生产力与仍待解决的研究问题。</span>
+            <span class="en">How do coding agents work, and when do they help developers? Drawing on <strong>154 papers and other sources</strong>, this survey compares system designs, reviews productivity studies, and discusses questions for future research.</span>
+            <span class="zh">编程智能体如何工作？它们能在什么情况下提高开发效率？这篇综述结合 <strong>154 篇文献及相关资料</strong>，介绍主要技术，比较代表系统，并讨论现有研究的发现与不足。</span>
           </p>
           <div class="hero-actions">
             <a class="button primary" href="https://doi.org/10.1007/s41019-026-00371-9" target="_blank" rel="noopener">
@@ -97,29 +97,29 @@
 
         <aside class="hero-art hero-workflow" aria-labelledby="workflow-heading">
           <div class="art-topline">
-            <span><span class="en">INSIDE A CODING AGENT</span><span class="zh">走进编程智能体</span></span>
+            <span><span class="en">INSIDE A CODING AGENT</span><span class="zh">编程智能体如何工作</span></span>
             <span class="workflow-live"><span class="en">Explore</span><span class="zh">点击展开</span></span>
           </div>
-          <h2 id="workflow-heading"><span class="en">What happens<br>after a request?</span><span class="zh">一个开发任务，<br>如何向前推进？</span></h2>
+          <h2 id="workflow-heading"><span class="en">What happens<br>after a request?</span><span class="zh">从接到任务，<br>到完成修改。</span></h2>
           <div class="workflow-steps">
             <details>
               <summary><span class="workflow-number">01</span><strong><span class="en">Understand the context</span><span class="zh">理解上下文</span></strong><span class="expand-mark" aria-hidden="true">+</span></summary>
-              <p><span class="en">Find relevant files, dependencies, and project conventions before changing code.</span><span class="zh">先查找相关文件、依赖与项目约定，形成对当前代码的理解。</span></p>
+              <p><span class="en">Find relevant files, dependencies, and project conventions before changing code.</span><span class="zh">查找相关文件、依赖和项目约定，了解要修改的代码。</span></p>
             </details>
             <details>
               <summary><span class="workflow-number">02</span><strong><span class="en">Plan & act</span><span class="zh">规划并行动</span></strong><span class="expand-mark" aria-hidden="true">+</span></summary>
-              <p><span class="en">Break down the task, edit code, and call tools within the host’s permissions.</span><span class="zh">拆分任务、修改代码，并在宿主授予的权限内调用工具。</span></p>
+              <p><span class="en">Break down the task, edit code, and call tools within the host’s permissions.</span><span class="zh">拆分任务、修改代码，并在允许的权限内调用工具。</span></p>
             </details>
             <details>
               <summary><span class="workflow-number">03</span><strong><span class="en">Test & revise</span><span class="zh">验证与修正</span></strong><span class="expand-mark" aria-hidden="true">+</span></summary>
-              <p><span class="en">Use test results and execution errors to revise the change. A passed test covers only what it checks.</span><span class="zh">根据测试结果与执行错误修正改动。测试通过，只覆盖测试所检查的内容。</span></p>
+              <p><span class="en">Use test results and execution errors to revise the change. A passed test covers only what it checks.</span><span class="zh">根据测试结果和报错继续修改。测试通过后，仍需检查测试未覆盖的情况。</span></p>
             </details>
             <details>
               <summary><span class="workflow-number">04</span><strong><span class="en">Review & decide</span><span class="zh">审查并决定</span></strong><span class="expand-mark" aria-hidden="true">+</span></summary>
-              <p><span class="en">People may steer continuously, approve actions, or review the result. Oversight can occur throughout the workflow.</span><span class="zh">人可以持续引导、审批动作或审查结果；监督能够发生在整个流程中。</span></p>
+              <p><span class="en">People may steer continuously, approve actions, or review the result. Oversight can occur throughout the workflow.</span><span class="zh">开发者可以在过程中给出指导、批准操作，也可以在任务完成后审查结果。</span></p>
             </details>
           </div>
-          <a class="text-link workflow-more" href="#figures" data-figure-jump="3"><span class="en">Explore the six technical pillars</span><span class="zh">展开六大技术支柱</span> →</a>
+          <a class="text-link workflow-more" href="#figures" data-figure-jump="3"><span class="en">Explore the six technical pillars</span><span class="zh">了解六项核心技术</span> →</a>
         </aside>
       </div>
 
@@ -133,26 +133,26 @@
         </div>
         <div class="publication-date">
           <span class="en">Published online 13 November 2026<br>Evidence cutoff: 28 February 2026</span>
-          <span class="zh">2026 年 11 月 13 日在线发表<br>文献证据截止：2026 年 2 月 28 日</span>
+          <span class="zh">2026 年 11 月 13 日在线发表<br>资料截至：2026 年 2 月 28 日</span>
         </div>
       </div>
 
       <div class="stats-strip" aria-label="Survey at a glance">
         <a class="stat" href="#data">
           <strong>154</strong>
-          <p><span class="en">Graded sources</span><span class="zh">分级证据信源</span><small><span class="en">from 18,261 discovery records</span><span class="zh">筛自 18,261 条去重记录</span></small></p>
+          <p><span class="en">Papers &amp; other sources</span><span class="zh">文献及相关资料</span><small><span class="en">from 18,261 discovery records</span><span class="zh">筛自 18,261 条去重记录</span></small></p>
         </a>
         <a class="stat" href="#taxonomy">
           <strong>5</strong>
-          <p><span class="en">Orthogonal dimensions</span><span class="zh">正交分类维度</span><small><span class="en">architecture ≠ human oversight</span><span class="zh">计算架构与人工监督解耦</span></small></p>
+          <p><span class="en">Comparison dimensions</span><span class="zh">系统分类维度</span><small><span class="en">architecture and oversight considered separately</span><span class="zh">分别比较架构与监督方式</span></small></p>
         </a>
         <a class="stat" href="#taxonomy">
           <strong>12</strong>
-          <p><span class="en">Systems recoded</span><span class="zh">代表系统重编码</span><small><span class="en">black boxes stay undisclosed</span><span class="zh">公开资料不足时标为“未披露”</span></small></p>
+          <p><span class="en">Systems compared</span><span class="zh">代表系统</span><small><span class="en">based on public documentation</span><span class="zh">公开资料不足时标为“未披露”</span></small></p>
         </a>
         <a class="stat stat-accent" href="#findings">
           <strong>0<span>/14</span></strong>
-          <p><span class="en">Benchmarks testing human collaboration</span><span class="zh">评估人机协作的基准数</span><small><span class="en">across 14 audited coding suites</span><span class="zh">审计 14 个主流编程评测集</span></small></p>
+          <p><span class="en">Benchmarks testing human collaboration</span><span class="zh">评估人机协作的基准数</span><small><span class="en">among the 14 benchmarks reviewed</span><span class="zh">在论文比较的 14 个基准中</span></small></p>
         </a>
       </div>
     </section>
@@ -163,13 +163,13 @@
         <div>
           <p class="eyebrow">01 / <span class="en">WHY THIS SURVEY</span><span class="zh">为什么读这篇综述</span></p>
           <h2>
-            <span class="en">Four questions.<br>A shared frame of reference.</span>
+            <span class="en">Four questions<br>the survey examines.</span>
             <span class="zh">这篇综述，<br>回答哪些问题？</span>
           </h2>
         </div>
         <p class="section-intro">
-          <span class="en">A structured scoping survey connecting system architecture, engineering practice, evaluation, and governance. Each conclusion is linked to its evidence and scope.</span>
-          <span class="zh">从系统架构到工程实践，从评测结果到生态治理，论文把分散的研究放在同一个框架中比较，并说明每项结论的证据和适用范围。</span>
+          <span class="en">The paper reviews how coding agents are built and used, how they are evaluated, and what studies report about their effects on developers.</span>
+          <span class="zh">论文介绍编程智能体的技术与应用，比较常用评测方法，并结合开发者研究，讨论这些工具的实际效果。</span>
         </p>
       </div>
 
@@ -177,28 +177,28 @@
         <article>
           <span class="contribution-number">01</span>
           <h3><span class="en">What does the evidence support?</span><span class="zh">哪些结论有证据支持？</span></h3>
-          <p><span class="en">Technical capability, commercial performance, and developer adoption answer different questions. Our open ledgers trace 18,261 records down to 154 graded sources across four evidence tiers.</span><span class="zh">技术能力、商业指标与真实采用回答的是不同问题。开放账本记录从 18,261 条去重检索到 154 个四级信源的完整路径。</span></p>
-          <a href="#data" class="text-link"><span class="en">Inspect the open ledgers</span><span class="zh">核查开放账本</span> ↗</a>
+          <p><span class="en">The survey draws on 154 sources selected for relevance from 18,261 search records. Papers, industry reports, surveys, and news are grouped by source type, with notes on what each can support.</span><span class="zh">论文从 18,261 条去重检索记录中，按相关性选取 154 篇文献及资料。学术论文、行业报告、调查和新闻分别整理，并说明各类资料能支持哪些结论。</span></p>
+          <a href="#data" class="text-link"><span class="en">Browse the research materials</span><span class="zh">查看参考资料</span> ↗</a>
         </article>
 
         <article>
           <span class="contribution-number">02</span>
           <h3><span class="en">Do higher scores mean better productivity?</span><span class="zh">高分是否意味着更高效率？</span></h3>
-          <p><span class="en">Auditing 14 benchmarks reveals 0/14 test human collaboration, while SWE-bench Verified hit verifier and exposure limits—and productivity outcomes diverge sharply by task and familiarity.</span><span class="zh">14 个主流基准无一测人机协作，SWE-bench Verified 暴露测试与污染局限；生产力实证在受控任务与资深维护者间显著分化。</span></p>
+          <p><span class="en">None of the 14 benchmarks reviewed evaluates human collaboration. Studies of development time also report different results depending on the task, tools, and developers’ experience.</span><span class="zh">论文比较的 14 个基准均未评估人机协作。关于开发耗时的研究也得出了不同结果，需要结合任务、工具和开发者经验来理解。</span></p>
           <a href="#findings" class="text-link"><span class="en">See the evidence check</span><span class="zh">查看实证结果</span> ↗</a>
         </article>
 
         <article>
           <span class="contribution-number">03</span>
           <h3><span class="en">How should we compare coding systems?</span><span class="zh">怎样比较不同编程系统？</span></h3>
-          <p><span class="en">A single “autonomy level” hides critical risk differences. Coding 12 systems across five orthogonal axes separates fixed pipelines like Agentless from single- and multi-agent loops.</span><span class="zh">单一“自治等级”会掩盖真实风险。五维编码清晰区分固定流水线（如 Agentless）、单智能体与多智能体，以及截然不同的审批边界。</span></p>
+          <p><span class="en">The paper compares 12 systems by interaction, architecture, deployment, orchestration, and human oversight. Systems with the same architecture can still require people to intervene at different stages.</span><span class="zh">论文从交互方式、计算架构、部署形态、编排模式和人工监督五个方面比较 12 个系统。同为单智能体，也可能采用不同的人工审批和审查方式。</span></p>
           <a href="#taxonomy" class="text-link"><span class="en">Compare 12 systems</span><span class="zh">对照 12 个系统</span> ↗</a>
         </article>
 
         <article>
           <span class="contribution-number">04</span>
           <h3><span class="en">Which questions remain open?</span><span class="zh">还有哪些值得研究的问题？</span></h3>
-          <p><span class="en">Six technical pillars, five design trade-offs, a candidate four-layer interoperability stack (MCP → A2A → orchestration → governance), and seven open directions define what comes next.</span><span class="zh">六大技术支柱、五大工程权衡、四层互操作协议栈假说（MCP → A2A → 编排 → 治理）与七大开放方向，指向下一阶段核心议题。</span></p>
+          <p><span class="en">The survey discusses seven research directions, including long-running tasks, interoperability, security, and human collaboration, along with the questions each needs to address.</span><span class="zh">论文讨论了长周期任务、工具互操作、安全、人机协作等七个研究方向，并列出其中尚待解决的具体问题。</span></p>
           <a href="#figures" class="text-link" data-figure-jump="5"><span class="en">Explore the research outlook</span><span class="zh">查看研究方向</span> ↗</a>
         </article>
       </div>
@@ -210,13 +210,13 @@
         <div>
           <p class="eyebrow">02 / <span class="en">EXPLORE THE RESEARCH</span><span class="zh">交互式论文导读</span></p>
           <h2>
-            <span class="en">Choose a question.<br>Explore the details.</span>
-            <span class="zh">从感兴趣的问题，<br>读进论文细节。</span>
+            <span class="en">Explore the survey<br>by topic.</span>
+            <span class="zh">按主题，<br>了解论文内容。</span>
           </h2>
         </div>
         <p class="section-intro">
-          <span class="en">Six research themes, with concepts you can open and compare. Each explanation links back to the paper; every topic is available in English and Chinese.</span>
-          <span class="zh">六个主题，可以逐项展开、对照阅读。每条说明都标注论文出处，概念、研究条件与结论边界均提供中英文版本。</span>
+          <span class="en">Explore six topics through diagrams and short explanations. Each item includes a reference to the relevant paper section, in English and Chinese.</span>
+          <span class="zh">六个主题配有图解和简要说明。可以逐项查看，也可以展开全部阅读；每条说明都附有对应的论文章节。</span>
         </p>
       </div>
 
@@ -225,7 +225,7 @@
         <span class="hint-touch"><span class="en">Tap a node to read · use the arrows to browse related topics</span><span class="zh">轻点节点查看 · 用面板箭头连续浏览相关条目</span></span>
       </p>
       <div class="figure-tabs" role="tablist" aria-label="Research themes">
-        <button id="figure-tab-0" role="tab" aria-selected="true" aria-controls="figure-panel" data-figure="0">01 <span class="en">Survey map</span><span class="zh">综述全景</span></button>
+        <button id="figure-tab-0" role="tab" aria-selected="true" aria-controls="figure-panel" data-figure="0">01 <span class="en">Survey map</span><span class="zh">论文概览</span></button>
         <button id="figure-tab-1" role="tab" aria-selected="false" aria-controls="figure-panel" tabindex="-1" data-figure="1">02 <span class="en">Evolution</span><span class="zh">演进脉络</span></button>
         <button id="figure-tab-2" role="tab" aria-selected="false" aria-controls="figure-panel" tabindex="-1" data-figure="2">03 <span class="en">Taxonomy</span><span class="zh">五维分类</span></button>
         <button id="figure-tab-3" role="tab" aria-selected="false" aria-controls="figure-panel" tabindex="-1" data-figure="3">04 <span class="en">Engineering</span><span class="zh">技术与权衡</span></button>
@@ -278,29 +278,29 @@
     <!-- 03 / EVIDENCE CHECK -->
     <section id="findings" class="findings-section">
       <div class="container">
-        <p class="eyebrow">03 / <span class="en">THE EVIDENCE CHECK</span><span class="zh">关键实证发现</span></p>
+        <p class="eyebrow">03 / <span class="en">FINDINGS FROM THE RESEARCH</span><span class="zh">关键实证发现</span></p>
         <div class="findings-heading">
           <h2>
             <span class="en">More capable.<br>But more effective?</span>
             <span class="zh">更会写代码，<br>是否真的更高效？</span>
           </h2>
           <p>
-            <span class="en">Stronger benchmark scores have not resolved trust, review cost, or real-world productivity. Putting contrasting evidence side by side clarifies what current studies can—and cannot—prove.</span>
-            <span class="zh">更高的基准分数并未自动转化为信任、可控审查成本与普遍提效。结合不同研究的实验条件，才能看清现有研究能证明什么、不能证明什么。</span>
+            <span class="en">Benchmark scores tell only part of the story. Studies of developers also examine time spent, trust in generated code, and the work needed to review it.</span>
+            <span class="zh">除了基准分数，还需要看实际开发耗时、代码审查成本，以及开发者是否信任生成结果。不同研究的结论，要结合各自的实验条件来理解。</span>
           </p>
         </div>
 
         <div class="evidence-grid">
           <article class="benchmark-finding">
-            <span class="finding-label"><span class="en">BENCHMARK BLIND SPOT &amp; TURNING POINT</span><span class="zh">评测盲区与基准拐点</span></span>
+            <span class="finding-label"><span class="en">WHAT BENCHMARKS LEAVE OUT</span><span class="zh">评测尚未覆盖什么</span></span>
             <div class="big-finding">0<span>/14</span></div>
             <h3>
-              <span class="en">None of the 14 audited benchmarks<br>evaluates human–agent collaboration.</span>
-              <span class="zh">审计的 14 个主流编程基准，<br>无一评估人机协作维度。</span>
+              <span class="en">None of the 14 benchmarks reviewed<br>evaluates human–agent collaboration.</span>
+              <span class="zh">论文比较的 14 个编程基准，<br>均未评估人机协作。</span>
             </h3>
             <p>
-              <span class="en">Communication clarity, patch reviewability, and team integration remain unmeasured. Meanwhile, after published SWE-bench Verified scores reached 80.9%, OpenAI stopped reporting Verified in February 2026 over test defects and training-data exposure—shifting toward SWE-bench Pro. Cross-benchmark drops alone, however, cannot diagnose gaming without direct audits.</span>
-              <span class="zh">沟通质量、补丁可审查性与团队融入成本均处于现有评测之外。同时，在 SWE-bench Verified 公开最高分升至 80.9% 后，OpenAI 于 2026 年 2 月因测试缺陷与数据暴露风险宣布停报并转向 SWE-bench Pro——不过综述强调，仅凭跨基准分差本身并不能证明“刷榜”。</span>
+              <span class="en">These benchmarks do not measure communication quality, how easy patches are to review, or the cost of working with a team. The paper also discusses test defects and possible training-data exposure in SWE-bench Verified. Differences between Verified and Pro scores need to be examined alongside task difficulty and evaluation conditions.</span>
+              <span class="zh">这些基准尚未衡量沟通质量、补丁是否方便审查，以及团队协作的成本。论文也讨论了 SWE-bench Verified 的测试缺陷与训练数据暴露问题。比较 Verified 和 Pro 的分数时，还需考虑任务难度与评测条件，不能仅凭分差判断是否“刷榜”。</span>
             </p>
           </article>
 
@@ -309,14 +309,14 @@
               <strong>84<span>%</span></strong>
               <div>
                 <h3><span class="en">Use or plan to use AI coding tools.</span><span class="zh">正在使用或计划使用 AI 编程工具。</span></h3>
-                <p><span class="en">Stack Overflow Developer Survey, 2025 · stated use/intent, not effective adoption</span><span class="zh">Stack Overflow 2025 开发者调研 · 反映使用意愿，不等同于有效落地</span></p>
+                <p><span class="en">Stack Overflow Developer Survey, 2025 · stated use/intent, not effective adoption</span><span class="zh">Stack Overflow 2025 开发者调查 · 反映使用情况和使用意愿</span></p>
               </div>
             </article>
             <article class="small-finding">
               <strong>46<span>%</span></strong>
               <div>
-                <h3><span class="en">Actively distrust the accuracy of AI output.</span><span class="zh">明确不信任 AI 输出的准确率。</span></h3>
-                <p><span class="en">Stack Overflow Developer Survey, 2025 · widespread use coexists with verification concern</span><span class="zh">Stack Overflow 2025 开发者调研 · 高使用意愿与强烈校验焦虑并存</span></p>
+                <h3><span class="en">Actively distrust the accuracy of AI output.</span><span class="zh">不信任 AI 输出的准确性。</span></h3>
+                <p><span class="en">Stack Overflow Developer Survey, 2025 · respondents’ trust in output accuracy</span><span class="zh">Stack Overflow 2025 开发者调查 · 反映对输出准确性的信任程度</span></p>
               </div>
             </article>
             <article class="small-finding cool">
@@ -330,7 +330,7 @@
               <strong>+19<span>%</span></strong>
               <div>
                 <h3><span class="en">Longer completion time on familiar repositories.</span><span class="zh">资深维护者在熟悉仓库中反而多耗时 19%。</span></h3>
-                <p><span class="en">METR 2025 randomized trial · experienced OSS maintainers who still predicted a speedup</span><span class="zh">METR 2025 随机对照试验 · 资深开源维护者主观上仍误以为自己变快了</span></p>
+                <p><span class="en">METR 2025 randomized trial · experienced OSS maintainers who still predicted a speedup</span><span class="zh">METR 2025 随机对照试验 · 参与者原本预期使用 AI 会更快</span></p>
               </div>
             </article>
           </div>
@@ -338,8 +338,8 @@
 
         <div class="evidence-footnote">
           <p>
-            <span class="en">These numbers come from distinct study designs, populations, tasks, and tool generations—they cannot be pooled into a single universal productivity claim. Open-source signals (e.g., curl ending its bug bounty in Jan 2026; the Feb 2026 matplotlib accountability incident) likewise motivate governance research rather than estimating field-wide prevalence.</span>
-            <span class="zh">以上结果来自不同实验设计、人群、任务复杂度与工具代际，不可混为一谈或推导为普遍提效比例。同理，curl 终止漏洞悬赏（2026.01）与 matplotlib 责任边界事件（2026.02）属于重要治理信号，而非行业普遍发生率估计。</span>
+            <span class="en">The studies differ in participants, tasks, tools, and methods, so their results cannot be combined into a single productivity estimate. The paper also discusses incidents involving curl and matplotlib as examples of review and accountability problems; those cases do not show how common such problems are.</span>
+            <span class="zh">这些研究的参与者、任务、工具和方法不同，不能合并成一个通用的效率提升比例。论文还讨论了 curl、matplotlib 的相关事件，用来说明审查与责任划分问题；个别案例无法说明这类问题有多普遍。</span>
           </p>
           <a href="#figures" data-figure-jump="4"><span class="en">Explore the evidence</span><span class="zh">展开实证细节</span> ↗</a>
         </div>
@@ -351,15 +351,15 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">04 / <span class="en">THE SYSTEMS ATLAS</span><span class="zh">代表系统对照</span></p>
+            <p class="eyebrow">04 / <span class="en">COMPARING SYSTEMS</span><span class="zh">代表系统对照</span></p>
             <h2>
               <span class="en">Same architecture.<br>Different human oversight.</span>
               <span class="zh">相同的计算架构，<br>不同的人工监督。</span>
             </h2>
           </div>
           <p class="section-intro">
-            <span class="en">Each of the 12 representative systems receives exactly one primary value per orthogonal axis. Filter by computational architecture to see how oversight modes diverge—and where commercial internals stay explicitly undisclosed.</span>
-            <span class="zh">12 个代表系统在五个正交维度上各取唯一主值。点击下方架构筛选项，直观对比同构系统如何采用不同监督模式；对公开资料无法核实的黑盒产品，标注“未披露”。</span>
+            <span class="en">Compare 12 systems across five dimensions, based on the implementations described in the paper. Filter by architecture below. Details that could not be verified from public documentation are marked “Undisclosed.”</span>
+            <span class="zh">下表按五个方面比较 12 个代表系统，以论文所考察的实现为准。可按计算架构筛选；公开资料不足以确认的内容标为“未披露”。点击项目名称可访问官网或开源仓库。</span>
           </p>
         </div>
 
@@ -404,7 +404,7 @@
                 <td data-label-en="Architecture" data-label-zh="计算架构"><span class="pill single"><span class="en">Single agent</span><span class="zh">单智能体</span></span></td>
                 <td data-label-en="Deployment" data-label-zh="部署形态">IDE</td>
                 <td data-label-en="Orchestration" data-label-zh="编排模式"><span class="en">Self-contained</span><span class="zh">自包含</span></td>
-                <td data-label-en="Human oversight" data-label-zh="人工监督"><span class="oversight approval"><span class="en">Approval-gated</span><span class="zh">审批门控</span></span></td>
+                <td data-label-en="Human oversight" data-label-zh="人工监督"><span class="oversight approval"><span class="en">Approval-gated</span><span class="zh">操作前审批</span></span></td>
               </tr>
               <tr data-architecture="single">
                 <th scope="row"><a class="system-link" href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a><small class="project-destination"><span class="en">Official website</span><span class="zh">项目官网</span></small></th>
@@ -412,7 +412,7 @@
                 <td data-label-en="Architecture" data-label-zh="计算架构"><span class="pill single"><span class="en">Single agent</span><span class="zh">单智能体</span></span></td>
                 <td data-label-en="Deployment" data-label-zh="部署形态">CLI</td>
                 <td data-label-en="Orchestration" data-label-zh="编排模式"><span class="en">Self-contained</span><span class="zh">自包含</span></td>
-                <td data-label-en="Human oversight" data-label-zh="人工监督"><span class="oversight approval"><span class="en">Approval-gated</span><span class="zh">审批门控</span></span></td>
+                <td data-label-en="Human oversight" data-label-zh="人工监督"><span class="oversight approval"><span class="en">Approval-gated</span><span class="zh">操作前审批</span></span></td>
               </tr>
               <tr data-architecture="single">
                 <th scope="row"><a class="system-link" href="https://github.com/Aider-AI/aider" target="_blank" rel="noopener">Aider</a><small class="project-destination"><span class="en">Source repository</span><span class="zh">开源仓库</span></small></th>
@@ -420,7 +420,7 @@
                 <td data-label-en="Architecture" data-label-zh="计算架构"><span class="pill single"><span class="en">Single agent</span><span class="zh">单智能体</span></span></td>
                 <td data-label-en="Deployment" data-label-zh="部署形态">CLI</td>
                 <td data-label-en="Orchestration" data-label-zh="编排模式"><span class="en">Self-contained</span><span class="zh">自包含</span></td>
-                <td data-label-en="Human oversight" data-label-zh="人工监督"><span class="oversight approval"><span class="en">Approval-gated</span><span class="zh">审批门控</span></span></td>
+                <td data-label-en="Human oversight" data-label-zh="人工监督"><span class="oversight approval"><span class="en">Approval-gated</span><span class="zh">操作前审批</span></span></td>
               </tr>
               <tr data-architecture="single">
                 <th scope="row"><a class="system-link" href="https://github.com/SWE-agent/SWE-agent" target="_blank" rel="noopener">SWE-agent</a><small class="project-destination"><span class="en">Source repository</span><span class="zh">开源仓库</span></small></th>
@@ -444,7 +444,7 @@
                 <td data-label-en="Architecture" data-label-zh="计算架构"><span class="pill single"><span class="en">Single agent</span><span class="zh">单智能体</span></span></td>
                 <td data-label-en="Deployment" data-label-zh="部署形态"><span class="en">Library / framework</span><span class="zh">开发库 / 框架</span></td>
                 <td data-label-en="Orchestration" data-label-zh="编排模式"><span class="en">Framework-managed</span><span class="zh">框架托管</span></td>
-                <td data-label-en="Human oversight" data-label-zh="人工监督"><span class="oversight approval"><span class="en">Approval-gated</span><span class="zh">审批门控</span></span></td>
+                <td data-label-en="Human oversight" data-label-zh="人工监督"><span class="oversight approval"><span class="en">Approval-gated</span><span class="zh">操作前审批</span></span></td>
               </tr>
               <tr data-architecture="single">
                 <th scope="row"><a class="system-link" href="https://github.com/AutoCodeRoverSG/auto-code-rover" target="_blank" rel="noopener">AutoCodeRover</a><small class="project-destination"><span class="en">Source repository</span><span class="zh">开源仓库</span></small></th>
@@ -493,10 +493,10 @@
         <div class="table-note">
           <p>
             <span class="en">Analytical snapshot through 28 February 2026. “Lifecycle-wide target” reflects product positioning—not verified production-grade autonomy.</span>
-            <span class="zh">编码快照截至 2026 年 2 月 28 日。“全生命周期目标”表示产品定位，不代表已获验证的生产级自治能力。</span>
+            <span class="zh">分类依据截至 2026 年 2 月 28 日的公开资料。“全生命周期目标”是产品定位，实际能力仍需验证。</span>
           </p>
           <a href="data/taxonomy-coding.csv" download class="text-link">
-            <span class="en">Download coding CSV with rationales</span><span class="zh">下载完整编码表（含判定理由）</span> ↓
+            <span class="en">Download the system comparison (CSV)</span><span class="zh">下载系统分类表（含分类依据）</span> ↓
           </a>
         </div>
       </div>
@@ -507,19 +507,19 @@
       <div class="data-layout">
         <div class="data-story">
           <p class="eyebrow">05 / <span class="en">OPEN RESEARCH</span><span class="zh">开放研究资料</span></p>
-          <h2><span class="en">Follow<br>the evidence.</span><span class="zh">开放资料，<br>方便查阅与复核。</span></h2>
+          <h2><span class="en">Research materials<br>and data.</span><span class="zh">参考资料<br>与数据下载。</span></h2>
           <p>
-            <span class="en">Every major claim in the survey links back to a graded source and bounded evidence scope. Download the machine-readable ledgers to inspect counts, appraisals, and coding decisions directly.</span>
-            <span class="zh">综述中的关键论断均可回溯至具体分级信源与适用范围。下载机读账本，即可独立复核检索计数、信源评级与分类依据。</span>
+            <span class="en">Download the source list, system classifications, references for key conclusions, and search results used in the paper.</span>
+            <span class="zh">这里提供论文使用的参考资料、系统分类、主要结论的出处，以及文献检索结果，可直接下载查阅。</span>
           </p>
           <div class="corpus-flow">
-            <span>18,261<small><span class="en">cross-database unique</span><span class="zh">跨库去重候选记录</span></small></span>
+            <span>18,261<small><span class="en">unique search records</span><span class="zh">去重检索记录</span></small></span>
             <span class="flow-arrow" aria-hidden="true">→</span>
-            <span>154<small><span class="en">evidence-graded sources</span><span class="zh">分级证据语料库</span></small></span>
+            <span>154<small><span class="en">selected sources</span><span class="zh">选用文献及资料</span></small></span>
           </div>
           <p class="method-note">
-            <span class="en">arXiv (11,254) · Semantic Scholar (17,876) · DBLP (654, with 381 entries from 2026 audited via Crossref DOI). Structured scoping survey—not an exhaustive PRISMA review.</span>
-            <span class="zh">arXiv（11,254）· Semantic Scholar（17,876）· DBLP（654，其中 2026 年 381 条经 Crossref DOI 逐条核验）。系结构化范围综述，非穷尽式 PRISMA 系统综述。</span>
+            <span class="en">Searches returned 11,254 records from arXiv, 17,876 from Semantic Scholar, and 654 from DBLP. The 381 DBLP entries dated 2026 were checked against Crossref. The paper is a structured scoping survey; these counts are not a complete manual screening record.</span>
+            <span class="zh">检索记录来自 arXiv（11,254 条）、Semantic Scholar（17,876 条）和 DBLP（654 条）。其中，DBLP 的 381 条 2026 年记录经 Crossref 核对。论文采用结构化范围综述方法，检索数量不等同于完整的人工筛选记录。</span>
           </p>
           <div class="tier-bar" aria-hidden="true">
             <span style="flex:92"></span>
@@ -539,8 +539,8 @@
           <a class="resource" href="data/evidence-corpus.csv" download>
             <span class="file-icon">CSV</span>
             <div>
-              <h3><span class="en">Evidence corpus (154 sources)</span><span class="zh">154 篇分级证据库</span></h3>
-              <p><span class="en">Source types, evidence tiers (A–D), peer-review status, retrieval routes, and appraisal notes.</span><span class="zh">信源类型、A–D 证据分级、同行评审状态、检索路径与质量评注。</span></p>
+              <h3><span class="en">References &amp; sources (154)</span><span class="zh">参考文献与资料（154 项）</span></h3>
+              <p><span class="en">Source type, A–D evidence tier, peer-review status, search route, and assessment notes for each reference.</span><span class="zh">各项资料的类型、A–D 分级、同行评审情况、检索来源及评价说明。</span></p>
               <code>data/evidence-corpus.csv</code>
             </div>
             <span class="resource-arrow" aria-hidden="true">↓</span>
@@ -548,8 +548,8 @@
           <a class="resource" href="data/taxonomy-coding.csv" download>
             <span class="file-icon">CSV</span>
             <div>
-              <h3><span class="en">Five-dimensional system coding</span><span class="zh">12 个代表系统五维编码</span></h3>
-              <p><span class="en">Primary values across all five orthogonal dimensions plus explicit coding notes for every system.</span><span class="zh">五个正交维度的唯一主值编码及各系统的判定说明。</span></p>
+              <h3><span class="en">System classifications (12 systems)</span><span class="zh">系统分类表（12 个系统）</span></h3>
+              <p><span class="en">The classification of each system across five dimensions, with reasons for each choice.</span><span class="zh">每个系统在五个维度上的分类结果，以及相应的判断依据。</span></p>
               <code>data/taxonomy-coding.csv</code>
             </div>
             <span class="resource-arrow" aria-hidden="true">↓</span>
@@ -557,8 +557,8 @@
           <a class="resource" href="data/claim-evidence.csv" download>
             <span class="file-icon">CSV</span>
             <div>
-              <h3><span class="en">Claim-to-evidence ledger</span><span class="zh">核心论断溯源账本</span></h3>
-              <p><span class="en">Maps high-impact manuscript claims directly to citation keys and bounded evidence scopes.</span><span class="zh">将正文关键论断逐条对应至引用键与严格限定的证据范围。</span></p>
+              <h3><span class="en">Key conclusions &amp; references</span><span class="zh">主要结论与参考来源</span></h3>
+              <p><span class="en">References supporting the paper’s main conclusions, with notes on their scope.</span><span class="zh">列出论文主要结论对应的参考资料，并说明结论的适用范围。</span></p>
               <code>data/claim-evidence.csv</code>
             </div>
             <span class="resource-arrow" aria-hidden="true">↓</span>
@@ -566,14 +566,14 @@
           <a class="resource" href="data/discovery_counts.json" download>
             <span class="file-icon">JSON</span>
             <div>
-              <h3><span class="en">Discovery audit snapshot</span><span class="zh">三大数据库检索去重快照</span></h3>
-              <p><span class="en">Authoritative counts from arXiv, Semantic Scholar, and Crossref-verified DBLP queries.</span><span class="zh">arXiv、Semantic Scholar 与 Crossref 核验版 DBLP 的完整计数记录。</span></p>
+              <h3><span class="en">Literature search results</span><span class="zh">文献检索结果</span></h3>
+              <p><span class="en">Search and deduplication counts for arXiv, Semantic Scholar, and DBLP, including the Crossref checks.</span><span class="zh">三个数据库的检索数量、去重结果，以及 DBLP 记录的 Crossref 核对情况。</span></p>
               <code>data/discovery_counts.json</code>
             </div>
             <span class="resource-arrow" aria-hidden="true">↓</span>
           </a>
           <a class="text-link all-resources" href="https://github.com/catyans/AI-Coding-Agents-Survey/tree/main/data" target="_blank" rel="noopener">
-            <span class="en">Browse all ledgers &amp; Python audit scripts on GitHub</span><span class="zh">在 GitHub 查看全部账本与 Python 审计脚本</span> ↗
+            <span class="en">Browse all data and Python scripts on GitHub</span><span class="zh">在 GitHub 查看全部数据和 Python 脚本</span> ↗
           </a>
         </div>
       </div>
@@ -583,14 +583,14 @@
     <section id="citation" class="citation-section">
       <div class="container citation-layout">
         <div>
-          <p class="eyebrow">06 / <span class="en">READ. SHARE. BUILD ON IT.</span><span class="zh">阅读 · 分享 · 引用</span></p>
+          <p class="eyebrow">06 / <span class="en">READ &amp; CITE</span><span class="zh">阅读 · 分享 · 引用</span></p>
           <h2>
-            <span class="en">Read the paper.<br>Build on the research.</span>
-            <span class="zh">阅读全文，<br>或引用这项研究。</span>
+            <span class="en">Read the paper<br>and cite it.</span>
+            <span class="zh">阅读原文<br>与引用格式。</span>
           </h2>
           <p>
-            <span class="en">Use the five-dimensional taxonomy to compare systems, audit the open evidence ledgers, and build on the seven open research directions. If this survey informs your work, please cite the published article.</span>
-            <span class="zh">用五维框架比较系统，用开放账本核查证据，从七大开放方向切入研究。若本综述对您的论文或工程选型有帮助，欢迎引用正式出版版本。</span>
+            <span class="en">The full paper includes the technical discussion, study details, and references. If you use this survey in your work, please cite the published article using the format below.</span>
+            <span class="zh">完整的技术讨论、研究细节和参考文献见论文原文。如果这篇综述对您的研究或实践有帮助，欢迎引用正式发表版本。</span>
           </p>
           <div class="citation-actions">
             <a class="button primary" href="https://doi.org/10.1007/s41019-026-00371-9" target="_blank" rel="noopener">
@@ -636,8 +636,8 @@
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">[<i></i>]</span><span>AGENTIC<span class="brand-light"> / SURVEY</span></span></a>
       <p>
         Wang et al. · Peking University · <em>Data Science and Engineering</em> (2026)<br>
-        <span class="en">Content &amp; data: CC BY 4.0 · Audit scripts: MIT</span>
-        <span class="zh">内容与开放数据：CC BY 4.0 · 审计脚本：MIT</span>
+        <span class="en">Content &amp; data: CC BY 4.0 · Scripts: MIT</span>
+        <span class="zh">内容与数据：CC BY 4.0 · 脚本：MIT</span>
       </p>
     </div>
     <div class="footer-links">

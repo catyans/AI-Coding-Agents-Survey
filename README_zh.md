@@ -9,7 +9,7 @@
 [![期刊](https://img.shields.io/badge/期刊-Data%20Science%20and%20Engineering-2563EB?style=for-the-badge)](https://doi.org/10.1007/s41019-026-00371-9)
 [![DOI](https://img.shields.io/badge/DOI-10.1007%2Fs41019--026--00371--9-06B6D4?style=for-the-badge)](https://doi.org/10.1007/s41019-026-00371-9)
 [![开放获取](https://img.shields.io/badge/Open%20Access-CC%20BY%204.0-10B981?style=for-the-badge)](https://creativecommons.org/licenses/by/4.0/)
-[![文献截止日](https://img.shields.io/badge/证据截止日-2026--02--28-F97316?style=for-the-badge)](#方法学与可复现审计账本)
+[![文献截止日](https://img.shields.io/badge/证据截止日-2026--02--28-F97316?style=for-the-badge)](#研究方法与配套数据)
 [![证据语料](https://img.shields.io/badge/分级证据库-154%20篇文献与信源-0F172A?style=for-the-badge)](data/evidence-corpus.csv)
 
 **Language / 语言切换:** [English](README.md) | **简体中文**
@@ -29,9 +29,9 @@
 
 [论文原文 (SpringerLink)](https://link.springer.com/article/10.1007/s41019-026-00371-9) &nbsp;·&nbsp;
 [DOI 永久链接](https://doi.org/10.1007/s41019-026-00371-9) &nbsp;·&nbsp;
-[154 篇证据账本 (CSV)](data/evidence-corpus.csv) &nbsp;·&nbsp;
+[154 项参考文献与资料 (CSV)](data/evidence-corpus.csv) &nbsp;·&nbsp;
 [12 系统分类编码 (CSV)](data/taxonomy-coding.csv) &nbsp;·&nbsp;
-[论断溯源账本 (CSV)](data/claim-evidence.csv) &nbsp;·&nbsp;
+[主要结论与参考来源 (CSV)](data/claim-evidence.csv) &nbsp;·&nbsp;
 [BibTeX 引用](#引用格式)
 
 </div>
@@ -41,7 +41,7 @@
 ## 最新动态
 
 - **[2026-11-13]** 综述论文在 Springer Nature 旗下 ***Data Science and Engineering*** 正式在线出版（Open Access, CC BY 4.0，[DOI: 10.1007/s41019-026-00371-9](https://doi.org/10.1007/s41019-026-00371-9)）。
-- **[开放复现包]** 论文配套的机读审计账本（`evidence-corpus.csv`、`claim-evidence.csv`、`taxonomy-coding.csv`、`discovery_counts.json`）及 Python 审计脚本已全部公开于 [`data/`](data/) 目录。
+- **[开放复现包]** 论文配套的配套数据（`evidence-corpus.csv`、`claim-evidence.csv`、`taxonomy-coding.csv`、`discovery_counts.json`）及 Python 审计脚本已全部公开于 [`data/`](data/) 目录。
 
 ---
 
@@ -49,7 +49,7 @@
 
 大语言模型（LLM）已将软件开发辅助从 Token 级代码补全拓展至能够**自主浏览代码库、跨文件编辑、调用终端工具并依据测试反馈迭代修复**的智能体系统（AI Coding Agents）。然而，当下行业讨论中常常将**技术能力、商业指标、真实生产力与自治宣称**混为一谈。
 
-本综述系统覆盖截至 **2026 年 2 月 28 日** 的学术研究、代表性系统与带时间戳的产业证据，从技术原理、商业生态、开发者工作流、评测基准、治理风险与开放方向六个层面，提供一份**克制、透明、可审计**的全景研究参考。
+本综述整理截至 **2026 年 2 月 28 日** 的研究文献、代表系统和行业资料，介绍编程智能体的技术与应用，比较评测方法，并讨论开发者研究的发现和后续研究问题。
 
 <div align="center">
   <img src="assets/timeline-editorial.png" alt="AI编程演进全景图（2021–2026.02）" width="100%" />
@@ -57,32 +57,32 @@
   <sub><em>图 1：AI 编程系统四阶段演进全景（2021–2026.02）——重心持续迁移，但四种交互模式长期并存，而非单向替代。</em></sub>
 </div>
 
-### 本综述的四大差异化价值
+### 论文的主要内容
 
-1. **方法学诚实与全链路可审计：** 明确界定为**结构化范围综述（Structured Scoping Survey）**而非伪 PRISMA 综述。在 arXiv、Semantic Scholar、DBLP 三大数据库检索获得 **29,784** 条库内去重记录（跨库去重后 **18,261** 条），目的性筛选并分级整理为 **154 个核心证据源**（Tier A 同行评审 92 篇、Tier B 预印本 30 篇、Tier C 厂商/行业/调研 20 篇、Tier D 背景/新闻 12 篇），全部开放机读 CSV 账本。
-2. **五维分类法——将“计算架构”与“人工监督”彻底解耦：** 拒绝用单一自治阶梯混合所有维度，规定每个系统在每个正交维度上仅取唯一主值；对内部架构未公开的商业黑盒产品诚实标注为 `Undisclosed（未披露）`，不作臆测。
-3. **严格区分“技术能力”“商业表现”与“用户采用”：** 明确指出融资估值、产品宣传、问卷意向和基准跑分各自回答不同问题，绝不以商业指标替代技术成熟度。
-4. **直面生产力悖论与评测体系盲区：** 并列呈现受控实验加速（+55%）与独立随机对照试验（METR 2025：资深维护者反慢 19%）及信任鸿沟（84% 使用/计划使用 vs. 46% 不信任）；系统审计 **14 个主流编程基准**，揭示其中 **0 / 14** 评估人机协作维度。
+1. **研究方法与资料：** 本文采用结构化范围综述方法，在 arXiv、Semantic Scholar、DBLP 中获得 **29,784** 条库内去重记录，跨库去重后为 **18,261** 条，再按相关性选取 **154** 项资料：92 篇同行评审论文、30 篇预印本、20 项厂商或调查资料、12 项背景或新闻资料。配套数据以 CSV 格式公开。
+2. **系统分类与比较：** 从五个方面比较 12 个代表系统，分别考察计算架构与人工监督方式。分类以公开资料为准，无法确认的内容标为 `Undisclosed（未披露）`。
+3. **技术、商业与使用情况：** 分别讨论基准分数、融资估值和开发者调查，说明这些资料衡量的是哪些问题，以及能支持什么结论。
+4. **开发效率与评测：** 比较不同研究报告的效率变化，包括特定任务提速 55%、METR 研究中的耗时增加 19%，以及开发者对 AI 输出的信任情况。论文还比较了 **14 个编程基准**，其中均未评估人机协作。
 
 ---
 
 ## 目录导航
 
-- [方法学与可复现审计账本](#方法学与可复现审计账本)
+- [研究方法与配套数据](#研究方法与配套数据)
 - [五维分类法与 12 个代表系统重编码](#五维分类法与-12-个代表系统重编码)
 - [六大核心技术支柱与五大工程权衡](#六大核心技术支柱与五大工程权衡)
 - [软件生命周期（SDLC）证据密度图谱](#软件生命周期sdlc证据密度图谱)
 - [商业生态、工作流演进与生产力悖论](#商业生态工作流演进与生产力悖论)
-- [评测体系审计与 SWE-bench 拐点（14 个基准）](#评测体系审计与-swe-bench-拐点14-个基准)
+- [编程基准与 SWE-bench 评测（14 个基准）](#编程基准与-swe-bench-评测14-个基准)
 - [开源治理警报、四层协议栈假说与七大未来方向](#开源治理警报四层协议栈假说与七大未来方向)
 - [仓库结构与数据复现指南](#仓库结构与数据复现指南)
 - [引用格式](#引用格式)
 
 ---
 
-## 方法学与可复现审计账本
+## 研究方法与配套数据
 
-| 审计指标 | 精确数值 | 对应数据文件 |
+| 统计项目 | 精确数值 | 对应数据文件 |
 | :--- | :--- | :--- |
 | **纳入时间窗口** | 2021 年 1 月 1 日 – 2026 年 2 月 28 日 | [`data/discovery_counts.json`](data/discovery_counts.json) |
 | **arXiv 库内去重记录** | 11,254 条（按提交日期 ≤ 2026-02-28） | 主布尔检索式 |
@@ -171,21 +171,21 @@
 ## 商业生态、工作流演进与生产力悖论
 
 <div align="center">
-  <img src="assets/evidence-editorial.png" alt="生产力悖论与评测体系拐点" width="100%" />
+  <img src="assets/evidence-editorial.png" alt="开发效率研究与编程评测" width="100%" />
   <br />
-  <sub><em>图 4：严格区分技术、商业与采用证据后的两大发现——生产力与信任悖论、评测基准盲区与 SWE-bench 拐点。</em></sub>
+  <sub><em>图 4：开发效率与信任调查、评测尚未覆盖的问题，以及 SWE-bench 的相关讨论。</em></sub>
 </div>
 
 - **商业生态五大原型（2026 年 2 月快照）：** AI 原生 IDE、自主任务智能体、IDE 副驾驶插件、CLI 智能体、编排平台/API；商业模式聚焦席位订阅、按量计费、开源核心+托管服务与 API 平台四类。截止日前的代表性产业节点包括 Cognition 收购 Windsurf，以及 Apple 在 2026 年 2 月发布的 Xcode 26.3 中原生接入第三方智能体编程能力。
 - **工作流光谱与实践概念辨析：** 从低验证强度的 **Vibe Coding**（Karpathy 2025 提出，获选柯林斯词典 2025 年度词汇），到强约束的**规格驱动开发（Specification-Driven Development）**，再到业界兴起的 *Agentic / Context / Harness Engineering*——综述提醒这些实践标签尚缺乏统一操作定义与对照实证，研究应报告具体干预机制而非笼统贴标签。
-- **生产力与信任的真实张力：**
+- **开发效率与信任调查：**
   - 受控/厂商相关研究（Peng 等，2023）在特定孤立任务中测得完成时间缩短 **55%**；
   - 独立随机对照试验（**METR 2025**）显示，资深开源维护者在熟悉仓库中使用 2025 年初的 AI 工具完成任务耗时反而**增加 19%**——且开发者本人主观上仍误以为提速了；
   - **Stack Overflow 2025 调研**显示，**84%** 的受访开发者正在使用或计划使用 AI 工具，但同时有 **46%** 明确不信任 AI 输出的准确率。
 
 ---
 
-## 评测体系审计与 SWE-bench 拐点（14 个基准）
+## 编程基准与 SWE-bench 评测（14 个基准）
 
 | 基准名称 | 任务类型 | 可执行验证 | 仓库级推理 | 人类协作维度 | 主要局限 |
 | :--- | :--- | :---: | :---: | :---: | :--- |
@@ -246,13 +246,13 @@
 │   ├── cover-editorial.png
 │   ├── overview-editorial.png
 │   └── fig1..fig5_*.png
-└── data/                            # 论文配套机读账本与审计脚本
+└── data/                            # 论文配套数据与审计脚本
     ├── discovery_counts.json        # 三大数据库检索与去重计数
-    ├── evidence-corpus.csv          # 完整 154 篇/份分级证据账本
-    ├── claim-evidence.csv           # 核心论断—证据溯源账本
+    ├── evidence-corpus.csv          # 完整 154 篇/份参考文献与资料
+    ├── claim-evidence.csv           # 主要结论与参考来源
     ├── taxonomy-coding.csv          # 12 个代表系统五维编码数据
     ├── requirements.txt
-    └── scripts/                     # 去重、账本构建与质量核查脚本
+    └── scripts/                     # 去重、数据整理与质量核查脚本
 ```
 
 ### 一行命令快速核验 154 篇分级证据库
@@ -273,7 +273,7 @@ print('按信源类型分布:', dict(Counter(r['source_type'] for r in rows)))
 
 ## 引用格式
 
-如果本综述、五维分类体系或开放证据账本对您的研究或工程实践有所帮助，欢迎引用：
+如果本综述、五维分类体系或配套资料对您的研究或工程实践有所帮助，欢迎引用：
 
 ```bibtex
 @article{wang2026fromcodecompletion,
@@ -292,6 +292,6 @@ print('按信源类型分布:', dict(Counter(r['source_type'] for r in rows)))
 
 ## 许可协议与联系我们
 
-- **论文与开放数据账本：** 遵循 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) 开放获取协议。
+- **论文与开放数据：** 遵循 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/) 开放获取协议。
 - **审计与复现脚本：** 遵循 [MIT License](LICENSE)。
 - **联系作者：** 第一作者 Yanshu Wang（`yanshuwang@pku.edu.cn`） · 通讯作者 Tong Yang（`yangtong@pku.edu.cn`）。

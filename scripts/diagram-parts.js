@@ -38,7 +38,7 @@ window.surveyDiagram = (() => {
     architecture: [["Fixed pipeline", "Single agent", "Multi-agent", "Undisclosed"], ["固定流水线", "单智能体", "多智能体", "未披露"]],
     deployment: [["IDE", "CLI", "Web / cloud", "Library / framework"], ["IDE", "CLI", "Web／云端", "开发库／框架"]],
     orchestration: [["Self-contained", "Framework-managed", "Protocol-mediated", "Undisclosed"], ["自包含", "框架托管", "协议中介", "未披露"]],
-    oversight: [["Continuous steering", "Approval-gated", "Completion review", "Exception only", "Undisclosed"], ["持续引导", "审批门控", "完成后审查", "仅异常时介入", "未披露"]]
+    oversight: [["Continuous steering", "Approval-gated", "Completion review", "Exception only", "Undisclosed"], ["持续引导", "操作前审批", "完成后审查", "仅异常时介入", "未披露"]]
   };
   const examples = {
     completion: "Codex · GitHub Copilot", conversation: "ChatGPT", agents: "SWE-agent · OpenHands", ecosystems: "Claude Code · MCP · Xcode 26.3"
@@ -60,14 +60,14 @@ window.surveyDiagram = (() => {
     if (data.id === "overview") {
       const [sources, axes, practice, gaps] = data.groups[0].items;
       return [
-        {title: ["Evidence: corpus & rigor", "证据：语料库与研究范围"], layout: "corpus", items: [
+        {title: ["Sources and scope", "参考资料与研究范围"], layout: "corpus", items: [
           {...sources, id: "records", tag: "18,261", title: ["Discovery records", "跨库去重记录"], summary: ["arXiv · Semantic Scholar · DBLP", "arXiv · Semantic Scholar · DBLP"]},
-          {...sources, tag: "154", title: ["Graded sources", "分级证据信源"], summary: ["92 peer-reviewed papers", "92 篇同行评审论文"]},
-          {...axes, id: "systems", tag: "12", title: ["Representative systems", "代表系统"], summary: ["Five independent dimensions", "五个独立描述维度"]},
-          {...gaps, id: "benchmarks", tag: "14", title: ["Audited benchmarks", "核查基准"], summary: ["0 assess human collaboration", "0 个评估人机协作"]}
+          {...sources, tag: "154", title: ["Selected sources", "文献及相关资料"], summary: ["92 peer-reviewed papers", "92 篇同行评审论文"]},
+          {...axes, id: "systems", tag: "12", title: ["Representative systems", "代表系统"], summary: ["Five independent dimensions", "五个分类维度"]},
+          {...gaps, id: "benchmarks", tag: "14", title: ["Benchmarks reviewed", "评测基准"], summary: ["0 assess human collaboration", "0 个评估人机协作"]}
         ]},
-        {title: ["The five-dimensional taxonomy", "五维分类框架"], layout: "axes", items: window.surveyExplorerData[2].groups[0].items},
-        {title: ["What the survey connects", "论文连接的分析主线"], layout: "map", items: [practice, gaps]}
+        {title: ["The five-dimensional taxonomy", "五个分类维度"], layout: "axes", items: window.surveyExplorerData[2].groups[0].items},
+        {title: ["Other topics in the paper", "论文的其他主题"], layout: "map", items: [practice, gaps]}
       ];
     }
     if (data.id === "outlook") {
@@ -76,9 +76,9 @@ window.surveyDiagram = (() => {
           {id:"layer-governance", tag:"04", title:["Governance & security", "治理与安全"], summary:["Permissions · auditing · accountability", "权限隔离 · 审计 · 责任归属"], body:["This analytical layer concerns authorization, trust, failure isolation, and responsibility across tools and organizations. It is part of a proposed research framing, not evidence that an industry-wide stack has been standardized.", "这一分析层关注工具与组织之间的授权、信任、失败隔离和责任归属。它是论文提出的研究分层，不代表行业已经形成统一的标准协议栈。"], source:"10.2–10.3"},
           {id:"layer-orchestration", tag:"03", title:["Orchestration", "编排调度"], summary:["Task routing · state · recovery", "任务路由 · 状态共享 · 故障恢复"], body:["Orchestration assigns work, carries state between steps, and coordinates recovery. Research must establish how these mechanisms compose across frameworks, including their failure and permission boundaries.", "编排负责分配任务、在步骤间传递状态并协调失败恢复。研究需要检验这些机制能否跨框架组合，并说明其失败与权限边界。"], source:"10.2"},
           {id:"layer-agents", tag:"02", title:["Agent communication", "智能体协作（A2A）"], summary:["Delegation · exchange of results", "任务委派 · 结果交换"], body:["A2A addresses communication between agents. Protocol compatibility alone does not establish secure delegation or equivalent behavior across implementations; trust and version negotiation still need evaluation.", "A2A 处理智能体间通信。名义上的协议兼容，不能单独证明委派安全或不同实现的行为一致；信任与版本协商仍需要验证。"], source:"4.4 · 10.2"},
-          {id:"layer-tools", tag:"01", title:["Tool access", "工具访问（MCP）"], summary:["Repository · terminal · external tools", "代码库 · 终端 · 外部工具"], body:["MCP provides a client–server interface for tools, resources, and prompts. It describes an integration boundary; permission enforcement and safe execution remain responsibilities of the connected hosts and tools.", "MCP 为工具、资源和提示提供客户端—服务端接口，描述集成边界。权限约束与安全执行仍由相连的宿主和工具承担。"], source:"4.4 · 10.2"}
+          {id:"layer-tools", tag:"01", title:["Tool access", "工具访问（MCP）"], summary:["Repository · terminal · external tools", "代码库 · 终端 · 外部工具"], body:["MCP provides a client–server interface for tools, resources, and prompts. It describes an integration boundary; permission enforcement and safe execution remain responsibilities of the connected hosts and tools.", "MCP 提供访问工具、资源和提示的客户端—服务端接口。连接后能执行哪些操作，以及如何限制权限，仍需由宿主和工具控制。"], source:"4.4 · 10.2"}
         ]},
-        {...data.groups[0], title:["Seven open research directions", "七大开放研究方向"]}
+        {...data.groups[0], title:["Seven research directions", "七个研究方向"]}
       ];
     }
     return data.groups;

@@ -8,7 +8,7 @@
 [![Journal](https://img.shields.io/badge/Journal-Data%20Science%20and%20Engineering-2563EB?style=for-the-badge)](https://doi.org/10.1007/s41019-026-00371-9)
 [![DOI](https://img.shields.io/badge/DOI-10.1007%2Fs41019--026--00371--9-06B6D4?style=for-the-badge)](https://doi.org/10.1007/s41019-026-00371-9)
 [![Open Access](https://img.shields.io/badge/Open%20Access-CC%20BY%204.0-10B981?style=for-the-badge)](https://creativecommons.org/licenses/by/4.0/)
-[![Cutoff](https://img.shields.io/badge/Evidence%20Cutoff-2026--02--28-F97316?style=for-the-badge)](#methodology--reproducible-audit-ledger)
+[![Cutoff](https://img.shields.io/badge/Evidence%20Cutoff-2026--02--28-F97316?style=for-the-badge)](#research-methods--data)
 [![Sources](https://img.shields.io/badge/Evidence%20Corpus-154%20Graded%20Sources-0F172A?style=for-the-badge)](data/evidence-corpus.csv)
 
 **Language / 语言切换:** **English** | [简体中文 (Chinese)](README_zh.md)
@@ -39,7 +39,7 @@ Peking University, Beijing, China · Zhejiang University, Hangzhou, China<br>
 ## News & Release Notes
 
 - **[2026-11-13]** Our survey is officially published online (Open Access, CC BY 4.0) in Springer Nature's ***Data Science and Engineering*** ([DOI: 10.1007/s41019-026-00371-9](https://doi.org/10.1007/s41019-026-00371-9)).
-- **[Reproducibility Release]** Full machine-readable evidence ledgers (`evidence-corpus.csv`, `claim-evidence.csv`, `taxonomy-coding.csv`, `discovery_counts.json`) and Python audit scripts are released in [`data/`](data/).
+- **[Reproducibility Release]** The research data files (`evidence-corpus.csv`, `claim-evidence.csv`, `taxonomy-coding.csv`, `discovery_counts.json`) and Python audit scripts are released in [`data/`](data/).
 
 ---
 
@@ -47,7 +47,7 @@ Peking University, Beijing, China · Zhejiang University, Hangzhou, China<br>
 
 Large language models have extended software-development assistance from token-level code completion to **agentic systems** that navigate repositories, edit multiple files, invoke terminals and tools, and iterate on test feedback. However, public discourse around AI coding agents frequently conflates **technical capability**, **commercial traction**, **human productivity**, and **autonomy claims**.
 
-This structured scoping survey covers literature, systems, and dated industry context through **28 February 2026**, providing an auditable, evidence-calibrated synthesis across technical architectures, commercial ecosystems, developer workflows, benchmarks, governance risks, and open research directions.
+This structured scoping survey reviews literature, systems, and industry reports through **28 February 2026**. It covers how coding agents are built and used, how they are evaluated, what studies report about developer productivity, and questions for future research.
 
 <div align="center">
   <img src="assets/overview-editorial.png" alt="Survey Architecture and Five-Dimensional Taxonomy" width="100%" />
@@ -55,18 +55,18 @@ This structured scoping survey covers literature, systems, and dated industry co
   <sub><em>Figure: Survey scope, corpus rigor, five-dimensional taxonomy (decoupling computational architecture from human oversight), and core analytical pillars.</em></sub>
 </div>
 
-### Key Differentiators
+### What the paper covers
 
-1. **Auditable Scoping Methodology (No Fake PRISMA Claims):** From **29,784** within-database records (**18,261** cross-database unique records across arXiv, Semantic Scholar, and DBLP with Crossref DOI verification for 2026 entries), we purposively synthesize **154 evidence-graded sources** (92 Tier-A peer-reviewed, 30 Tier-B preprints, 20 Tier-C vendor/industry/survey, 12 Tier-D contextual/news) with full open audit ledgers.
-2. **Five-Dimensional Taxonomy Decoupling Architecture from Oversight:** Rather than collapsing autonomy, interaction mode, and system design into a single ladder, every system takes one primary value per orthogonal axis—explicitly marking undisclosed commercial black boxes as `Undisclosed` rather than guessing.
-3. **Strict Separation of Technical, Commercial, and Adoption Evidence:** Benchmark scores, funding/valuation figures, and developer survey self-reports answer different questions and are never used interchangeably as maturity proxies.
-4. **Calibrated View of Productivity & Evaluation Turning Points:** Synthesizes conflicting productivity findings (controlled speedups vs. the METR 2025 RCT slowdown and Stack Overflow 2025 trust gap) and audits **14 representative benchmarks**—revealing that **0 out of 14** evaluate human/collaborative factors.
+1. **Research methods and sources:** Searches across arXiv, Semantic Scholar, and DBLP returned **29,784** within-database records and **18,261** cross-database unique records. The survey selected **154** sources for relevance: 92 peer-reviewed papers, 30 preprints, 20 vendor or survey sources, and 12 contextual or news sources. The data is available as CSV files.
+2. **System classification:** Twelve systems are compared across five dimensions, with architecture and human oversight considered separately. Classification follows public documentation; details that could not be verified are marked `Undisclosed`.
+3. **Technical results, business data, and developer use:** Benchmark scores, funding figures, and developer surveys are discussed separately, with attention to what each can support.
+4. **Productivity and evaluation:** The paper compares findings across different studies, including a 55% speedup on a controlled task, a 19% increase in completion time in the METR study, and developers’ trust in AI output. It also reviews **14 coding benchmarks**, none of which evaluates human collaboration.
 
 ---
 
 ## Table of Contents
 
-- [Methodology & Reproducible Audit Ledger](#methodology--reproducible-audit-ledger)
+- [Research Methods & Data](#research-methods--data)
 - [Five-Dimensional Taxonomy & 12-System Coding](#five-dimensional-taxonomy--12-system-coding)
 - [Six Core Technical Pillars & Five Engineering Trade-offs](#six-core-technical-pillars--five-engineering-trade-offs)
 - [SDLC Evidence Map](#sdlc-evidence-map)
@@ -78,7 +78,7 @@ This structured scoping survey covers literature, systems, and dated industry co
 
 ---
 
-## Methodology & Reproducible Audit Ledger
+## Research Methods & Data
 
 This work is a **structured scoping survey** (not an exhaustive PRISMA systematic review) with an explicit eligibility cutoff of **28 February 2026**.
 
@@ -235,13 +235,13 @@ We audit **14 representative benchmarks** across execution grounding, repository
 │   ├── cover-editorial.png
 │   ├── overview-editorial.png
 │   └── fig1..fig5_*.png
-└── data/                            # Machine-readable ledgers & audit scripts from R2
+└── data/                            # Research data and verification scripts
     ├── discovery_counts.json        # Database discovery counts (arXiv, S2, DBLP)
-    ├── evidence-corpus.csv          # Complete 154-source graded evidence ledger
-    ├── claim-evidence.csv           # Claim-to-evidence traceability ledger
+    ├── evidence-corpus.csv          # 154 references and sources with assessment notes
+    ├── claim-evidence.csv           # Key conclusions and supporting references
     ├── taxonomy-coding.csv          # 12-system five-dimensional coding table
     ├── requirements.txt
-    └── scripts/                     # Deduplication, ledger build, and QA audit scripts
+    └── scripts/                     # Deduplication, data preparation, and QA audit scripts
 ```
 
 ### Quick Inspection of the Evidence Corpus
@@ -262,7 +262,7 @@ print('By type:', dict(Counter(r['source_type'] for r in rows)))
 
 ## Citation
 
-If you find this survey, taxonomy, or open evidence ledger useful in your research or engineering practice, please cite:
+If you find this survey, taxonomy, or research data useful in your research or engineering practice, please cite:
 
 ```bibtex
 @article{wang2026fromcodecompletion,

@@ -4,168 +4,168 @@
   const $ = (id) => document.getElementById(id);
 
   const figures = [
-    {
-      file: "overview-editorial.png",
-      label: "SURVEY MAP",
-      language: "en",
-      en: [
-        "A map of agentic development",
-        "The auditable evidence corpus, five-dimensional taxonomy, and the survey’s four analytical pillars in one glance.",
-        [
-          "18,261 deduplicated discovery records distilled into 154 graded sources (92 peer-reviewed).",
-          "Five orthogonal axes decouple computational architecture from human oversight.",
-          "Separates technical capability from commercial traction and real-world developer adoption."
-        ]
-      ],
-      zh: [
-        "一张图看懂综述框架",
-        "从分级证据库、五维分类法到四大分析主线，快速建立整篇综述的全局视角。",
-        [
-          "18,261 条跨库去重记录 → 154 个分级信源（92 篇同行评审）。",
-          "五个正交维度，将“计算架构”与“人工监督”分开讨论。",
-          "严格区分技术能力、商业表现与真实开发采用三类证据。"
-        ]
+  {
+    "file": "overview-editorial.png",
+    "label": "SURVEY OVERVIEW",
+    "language": "en",
+    "en": [
+      "An overview of the survey",
+      "The sources, system classifications, and main topics covered in the paper.",
+      [
+        "The search returned 18,261 unique records. The survey selected 154 sources for relevance, including 92 peer-reviewed papers.",
+        "Twelve systems are compared across five dimensions. Architecture and human oversight are considered separately.",
+        "Technical results, business performance, and developer use are discussed separately because they measure different things."
       ]
-    },
-    {
-      file: "timeline-editorial.png",
-      label: "EVOLUTION",
-      language: "zh",
-      en: [
-        "From completion to ecosystems (2021–Feb 2026)",
-        "Four overlapping phases show shifting focus—not one-way replacement.",
-        [
-          "2021–2024: Inline completion (Codex, Copilot) expanded into conversational synthesis (ChatGPT).",
-          "2024–2026.02: Repository-scale agents (SWE-agent, OpenHands, Claude Code) met protocol & IDE integration (MCP, Xcode 26.3).",
-          "Key boundary: No reliable production-grade verification of lifecycle-wide autonomy existed by Feb 28, 2026."
-        ]
-      ],
-      zh: [
-        "从代码补全到智能体生态（2021—2026.02）",
-        "交互重心沿四个重叠阶段持续上移，但四类模式长期并存，而非单向淘汰。",
-        [
-          "2021–2024：从 Token/行级代码补全（Codex、Copilot）扩展至自然语言对话生成。",
-          "2024–2026.02：迈向仓库导航与终端闭环（SWE-agent、OpenHands）及生态原生集成（Claude Code、MCP、Xcode 26.3）。",
-          "证据范围：截至 2026 年 2 月 28 日，尚无可靠的生产级全生命周期自治验证。"
-        ]
+    ],
+    "zh": [
+      "论文内容概览",
+      "论文使用了哪些资料，如何比较系统，以及讨论了哪些问题。",
+      [
+        "检索得到 18,261 条去重记录，按相关性选取 154 篇文献及资料，其中 92 篇经过同行评审。",
+        "从五个方面比较 12 个系统，分别考察计算架构与人工监督方式。",
+        "技术能力、商业表现和开发者使用情况衡量的是不同问题，论文分别讨论。"
       ]
-    },
-    {
-      file: "taxonomy-editorial.png",
-      label: "TAXONOMY",
-      language: "zh",
-      en: [
-        "Five dimensions, independent risk boundaries",
-        "Each system takes exactly one primary value per axis; opaque commercial internals stay explicitly undisclosed.",
-        [
-          "Five orthogonal axes: Interaction, Architecture, Deployment, Orchestration, and Human Oversight.",
-          "Same architecture, different oversight: Cursor / Claude Code / Aider are approval-gated, while SWE-agent / AutoCodeRover review at completion.",
-          "Methodological honesty: Agentless is coded as a fixed pipeline; Devin’s unverified internals stay Undisclosed."
-        ]
-      ],
-      zh: [
-        "五个维度，看清 AI 编程系统差异",
-        "每个系统在每维仅取唯一主值，将计算架构与人工监督分开讨论。",
-        [
-          "五维正交：交互范式、计算架构、部署形态、编排模式、人工监督。",
-          "同构不同监督：同为单智能体，Cursor / Claude Code / Aider 默认审批门控，SWE-agent / AutoCodeRover 为完成后审查。",
-          "按公开实现分类：Agentless 属于固定流水线；Devin 的内部架构与监督模式标为“未披露”。"
-        ]
+    ]
+  },
+  {
+    "file": "timeline-editorial.png",
+    "label": "EVOLUTION",
+    "language": "zh",
+    "en": [
+      "From code completion to connected agents (2021–February 2026)",
+      "Coding tools have taken on larger tasks, while completion, chat, and agent workflows continue to coexist.",
+      [
+        "2021–2024: Tools such as Codex and Copilot offered inline suggestions; ChatGPT supported code generation through conversation.",
+        "2024–February 2026: Repository tasks became a focus for SWE-agent and OpenHands, alongside tool and platform integration through Claude Code, MCP, and Xcode 26.3.",
+        "At the survey’s cutoff, reliable autonomous development across the full software lifecycle had not been demonstrated in production."
       ]
-    },
-    {
-      file: "technical-editorial.png",
-      label: "ENGINEERING",
-      language: "zh",
-      en: [
-        "Capability is a systems question, not just model scale",
-        "Six technical pillars and five engineering trade-offs connect base models, repository context, tool interfaces, and control loops.",
-        [
-          "Six pillars: FIM/diff editing, repo-level context (RAG + Repo Maps), planning (ReAct/ACE), tool interfaces (ACI/MCP/A2A), multi-agent coordination, and test feedback.",
-          "Core trade-offs: RAG vs. long context, single vs. multi-agent, and autonomous loops vs. fixed pipelines (Agentless).",
-          "Harness impact: Agent–computer interfaces (ACI) and approval gates can shift outcomes as strongly as base-model scaling."
-        ]
-      ],
-      zh: [
-        "能力来自系统，不止来自基座模型",
-        "六大技术支柱与五大工程权衡，揭示上下文、工具接口与控制回路如何共同决定系统上限。",
-        [
-          "六大支柱：精准编辑（FIM/Diff）、仓库上下文、规划分解（ReAct/ACE）、工具集成（ACI/MCP/A2A）、多智能体协作与反馈自适应。",
-          "五大权衡：RAG vs. 长上下文、单智能体 vs. 多智能体、自由 Agent vs. 固定流水线（Agentless）、高自治 vs. 人工可控、模型规模 vs. ACI 脚手架。",
-          "核心启示：更复杂的架构并不必然更强，脚手架与接口设计常与模型升级同等关键。"
-        ]
+    ],
+    "zh": [
+      "从代码补全到智能体协作（2021—2026 年 2 月）",
+      "工具能够承担的任务逐渐增多，代码补全、对话生成与智能体开发仍然并存。",
+      [
+        "2021—2024 年：从 Codex、Copilot 的行内补全，扩展到通过自然语言对话生成和修改代码。",
+        "2024—2026 年 2 月：SWE-agent、OpenHands 等开始处理仓库级任务，Claude Code、MCP、Xcode 26.3 等推动工具与开发平台的连接。",
+        "截至论文资料截止日，尚未有可靠验证表明系统能在生产环境中自主完成软件全生命周期的工作。"
       ]
-    },
-    {
-      file: "evidence-editorial.png",
-      label: "EVIDENCE",
-      language: "zh",
-      en: [
-        "Read productivity claims and benchmark scores in context",
-        "Separating capability, trust, and task completion exposes critical blind spots across 14 audited benchmarks.",
-        [
-          "Productivity paradox: 84% use/plan to use AI yet 46% distrust accuracy; Peng et al. saw +55% speed on a bounded task while METR measured +19% time for experienced maintainers.",
-          "Evaluation turning point: 0 / 14 benchmarks assess human collaboration; SWE-bench Verified hit test-defect & exposure limits at 80.9% (Feb 2026).",
-          "Early governance signals: Low-quality AI submissions (curl) and autonomy boundary incidents (matplotlib) demand verifiable controls."
-        ]
-      ],
-      zh: [
-        "把生产力结论与基准跑分放回具体背景",
-        "将技术能力、商业指标与真实采用拆开检视，直面生产力差异、评测缺口与治理问题。",
-        [
-          "生产力与信任张力：84% 使用/计划使用与 46% 不信任并存；受控任务提速 55% 与 METR 资深维护者多耗时 19% 不可直接合并。",
-          "评测盲区与拐点：14 个主流基准中 0 个测人机协作；SWE-bench Verified → Pro 转型提醒需直接审计污染与测试缺陷。",
-          "现实治理信号：curl 终止悬赏与 matplotlib 责任边界事件推动权限隔离与审核机制研究。"
-        ]
+    ]
+  },
+  {
+    "file": "taxonomy-editorial.png",
+    "label": "TAXONOMY",
+    "language": "zh",
+    "en": [
+      "Five dimensions for comparing coding systems",
+      "Each system is classified by its documented reference implementation, with unavailable details marked “Undisclosed.”",
+      [
+        "The five dimensions are interaction, architecture, deployment, orchestration, and human oversight.",
+        "Cursor, Claude Code, and Aider require approvals in the implementations reviewed; SWE-agent and AutoCodeRover use review at completion.",
+        "Agentless is classified as a fixed pipeline. Devin’s internal architecture and default oversight mode are marked “Undisclosed.”"
       ]
-    },
-    {
-      file: "future-editorial.png",
-      label: "RESEARCH OUTLOOK",
-      language: "zh",
-      en: [
-        "Toward a verifiable, governable agent ecosystem",
-        "A candidate four-layer interoperability stack and seven open research directions for the next five years.",
-        [
-          "Four-layer analytical hypothesis: Tool Access (MCP) → Agent Collaboration (A2A) → Orchestration → Governance & Security (not yet a settled standard).",
-          "Systems & safety agenda: Long-horizon persistent state, protocol formalization, compositional permission security, and formal verification.",
-          "Human & legacy frontier: Multimodal specifications, cognitive models of human–agent review cost, and semantic-preserving legacy modernization."
-        ]
-      ],
-      zh: [
-        "从单点能力，走向可治理的智能体生态",
-        "提出四层互操作协议栈分析假说与七大开放研究方向，整理后续研究问题。",
-        [
-          "四层分析假说：工具访问（MCP）→ 智能体协作（A2A）→ 编排调度 → 治理与安全（属研究分层假说，非既定行业标准）。",
-          "系统与可信议题：长周期持久状态、跨框架互操作标准化、组合权限供应链安全与形式化验证。",
-          "人机与遗留系统：多模态规格交互、人机协作认知与审查成本模型，以及遗留系统语义等价现代化。"
-        ]
+    ],
+    "zh": [
+      "从五个方面比较编程系统",
+      "以论文考察的公开实现为准进行分类；无法确认的内容标为“未披露”。",
+      [
+        "五个方面：交互方式、计算架构、部署形态、编排模式、人工监督。",
+        "在论文考察的实现中，Cursor、Claude Code、Aider 采用操作前审批，SWE-agent、AutoCodeRover 采用完成后审查。",
+        "Agentless 归为固定流水线；Devin 的内部架构和默认监督方式标为“未披露”。"
       ]
-    }
-  ];
+    ]
+  },
+  {
+    "file": "technical-editorial.png",
+    "label": "ENGINEERING",
+    "language": "zh",
+    "en": [
+      "How coding agents are built",
+      "Six technical areas explain how agents read repositories, plan changes, use tools, and respond to feedback.",
+      [
+        "The paper covers code editing, repository context, planning, tool integration, multi-agent collaboration, and feedback.",
+        "Design choices include retrieval or long context, one or multiple agents, adaptive or fixed workflows, and when to involve a person.",
+        "Tool interfaces and execution environments also affect results. Comparisons need to account for these alongside model capability."
+      ]
+    ],
+    "zh": [
+      "编程智能体如何工作",
+      "六项核心技术，涉及代码理解、任务规划、工具调用，以及根据反馈继续修改。",
+      [
+        "六项技术：代码编辑、仓库上下文、任务规划、工具集成、多智能体协作、反馈与自适应。",
+        "设计时需要比较检索与长上下文、单智能体与多智能体、自适应与固定流程，以及何时由人介入。",
+        "工具接口和执行环境也会影响结果，比较系统时需要把这些因素与模型能力一起考虑。"
+      ]
+    ]
+  },
+  {
+    "file": "evidence-editorial.png",
+    "label": "RESEARCH FINDINGS",
+    "language": "zh",
+    "en": [
+      "What productivity studies and benchmarks show",
+      "Results depend on the task, participants, tools, and evaluation methods used in each study.",
+      [
+        "Stack Overflow reported 84% using or planning to use AI tools and 46% distrusting output accuracy. Peng et al. reported 55% faster completion on one task; METR found 19% longer completion time for experienced developers on familiar repositories.",
+        "None of the 14 benchmarks reviewed evaluates human collaboration. Differences between SWE-bench Verified and Pro scores also require attention to test quality and evaluation conditions.",
+        "Reported incidents involving curl and matplotlib illustrate questions about review and responsibility, without establishing how common such incidents are."
+      ]
+    ],
+    "zh": [
+      "如何理解效率研究与评测结果",
+      "阅读数字时，需要同时了解研究中的任务、参与者、工具和评测方法。",
+      [
+        "Stack Overflow 调查中，84% 使用或计划使用 AI 工具，46% 不信任输出准确性。Peng 等报告特定任务完成速度快 55%；METR 发现资深开发者在熟悉仓库中多耗时 19%。",
+        "论文比较的 14 个基准均未评估人机协作。Verified 与 Pro 的分数差异，还需结合测试质量和评测条件来分析。",
+        "curl、matplotlib 的相关事件说明审查和责任划分值得关注，但个别案例无法说明问题的普遍程度。"
+      ]
+    ]
+  },
+  {
+    "file": "future-editorial.png",
+    "label": "FUTURE RESEARCH",
+    "language": "zh",
+    "en": [
+      "Questions for future research",
+      "Seven research directions, including a proposed way to study interoperability across tools and agents.",
+      [
+        "The paper groups interoperability into tool access, agent communication, orchestration, and governance. This is a research proposal, not an established industry standard.",
+        "Systems questions include keeping state over long tasks, connecting different frameworks, combining permissions safely, and verifying outputs.",
+        "Other questions concern requirements expressed through images and diagrams, the cost of human review, and updating legacy software while preserving its behavior."
+      ]
+    ],
+    "zh": [
+      "后续研究可以关注哪些问题",
+      "论文提出七个研究方向，并讨论工具和智能体如何更好地协作。",
+      [
+        "互操作问题分为工具访问、智能体通信、编排调度、治理与安全四层。这是论文提出的分析方式，尚非行业标准。",
+        "系统方面的问题包括长期任务状态、跨框架协作、组合权限的安全性，以及输出验证。",
+        "其他方向包括通过图片和图示表达需求、衡量人工审查成本，以及在保留原有行为的前提下更新遗留软件。"
+      ]
+    ]
+  }
+];
 
   const filterInsights = {
-    all: {
-      en: "<strong>Core decoupling:</strong> Across 12 recoded systems, computational architecture does not dictate human oversight—single-agent tools split cleanly between approval-gated and post-completion review.",
-      zh: "<strong>核心解耦观察：</strong>12 个代表系统的重编码表明，“计算架构”并不决定“人工监督”——同为单智能体，既有审批门控，也有完成后审查。"
-    },
-    fixed: {
-      en: "<strong>Fixed pipeline ≠ weak capability:</strong> Agentless tackles agentic issue resolution via a fixed localize–repair pipeline rather than an open-ended agent loop, while Copilot completion stays continuously steered in the IDE.",
-      zh: "<strong>固定流水线不等于低能力：</strong>Agentless 以结构化固定流水线解决智能体级 Issue 任务，而非自由循环 Agent；GitHub Copilot 补全则处于 IDE 持续引导模式。"
-    },
-    single: {
-      en: "<strong>Same architecture, two risk regimes:</strong> Four single agents (Cursor Agent, Claude Code, Aider, OpenHands) default to <em>Approval-gated</em> execution, while SWE-agent and AutoCodeRover default to <em>Review at completion</em>.",
-      zh: "<strong>同为单智能体，两种风险边界：</strong>Cursor Agent、Claude Code、Aider、OpenHands 默认采用<strong>审批门控</strong>；SWE-agent 与 AutoCodeRover 默认采用<strong>完成后审查</strong>。"
-    },
-    multi: {
-      en: "<strong>Framework-managed multi-agent teams:</strong> All three multi-agent systems (MetaGPT, ChatDev, MASAI) run as framework-managed libraries defaulting to <em>Review at completion</em>.",
-      zh: "<strong>框架托管的多智能体系统：</strong>MetaGPT、ChatDev、MASAI 均以开发库/框架形态托管角色分工，默认采用<strong>完成后审查</strong>。"
-    },
-    undisclosed: {
-      en: "<strong>Explicitly marking black boxes:</strong> Public documentation for Devin states a lifecycle-wide target positioning, but does not disclose verifiable internal control loops or default intervention gates.",
-      zh: "<strong>对闭源黑盒不作臆测：</strong>Devin 公开定位为“全生命周期目标”，但缺乏可验证的内部控制回路与默认干预机制披露，因此严谨编码为<strong>未披露</strong>。"
-    }
-  };
+  "all": {
+    "en": "The 12 systems use different architectures and oversight arrangements. Even among single-agent systems, some require approvals during execution and others use review at completion.",
+    "zh": "这 12 个系统采用不同的架构和监督方式。同为单智能体，有的在执行过程中需要人工批准，有的在任务完成后接受审查。"
+  },
+  "fixed": {
+    "en": "Agentless follows predefined localization and repair stages. GitHub Copilot completion provides suggestions while the developer writes code. Both are classified as fixed pipelines in this comparison.",
+    "zh": "Agentless 按预定阶段定位和修复问题；GitHub Copilot 补全在开发者编写代码时提供建议。二者在这份分类中均属于固定流水线。"
+  },
+  "single": {
+    "en": "In the implementations reviewed, Cursor Agent, Claude Code, Aider, and OpenHands use approval gates. SWE-agent and AutoCodeRover use review at completion.",
+    "zh": "在论文考察的实现中，Cursor Agent、Claude Code、Aider、OpenHands 采用操作前审批；SWE-agent、AutoCodeRover 采用完成后审查。"
+  },
+  "multi": {
+    "en": "MetaGPT, ChatDev, and MASAI assign different roles to multiple agents within a framework. The implementations reviewed use review at completion.",
+    "zh": "MetaGPT、ChatDev、MASAI 通过框架组织多个智能体的角色分工。论文考察的实现均采用完成后审查。"
+  },
+  "undisclosed": {
+    "en": "Devin is positioned for work across the software lifecycle. Public documentation does not provide enough detail to verify its internal architecture or default human intervention points, so both are marked “Undisclosed.”",
+    "zh": "Devin 的产品定位覆盖软件开发全生命周期。公开资料不足以确认其内部架构和默认人工介入方式，因此这两项标为“未披露”。"
+  }
+};
 
   let language = "en";
   let activeFigure = 0;
@@ -312,7 +312,7 @@
       const exampleGrid = element("div", "taxonomy-example-grid");
       [
         ["fixed", "Fixed pipeline", "固定流水线", "Agentless", "Completion review", "完成后审查"],
-        ["single", "Single agent", "单智能体", "Cursor · Claude Code · Aider", "Approval-gated", "审批门控"],
+        ["single", "Single agent", "单智能体", "Cursor · Claude Code · Aider", "Approval-gated", "操作前审批"],
         ["single", "Single agent", "单智能体", "SWE-agent · AutoCodeRover", "Completion review", "完成后审查"],
         ["multi", "Multi-agent", "多智能体", "MetaGPT · ChatDev", "Completion review", "完成后审查"]
       ].forEach(([filter, en, zh, names, modeEn, modeZh]) => {
@@ -325,7 +325,7 @@
       examples.append(exampleGrid);
       fragment.append(examples);
     }
-    if (data.id === "outlook") fragment.append(element("p", "diagram-footnote", localize("The four layers are an analytical hypothesis, not an established industry standard.", "四层划分属于分析假说，仍需独立实证与标准化验证。")));
+    if (data.id === "outlook") fragment.append(element("p", "diagram-footnote", localize("The four layers are an analytical hypothesis, not an established industry standard.", "这四层是论文提出的分析方式，尚需进一步研究和验证。")));
     root.replaceChildren(fragment);
     preview.finishRender(previewSnapshot);
     updateExpandControl();
@@ -347,7 +347,7 @@
     const src = "assets/" + figure.file;
     $("figure-title").textContent = localize("Key takeaways", "要点回顾");
     $("figure-caption").textContent = caption;
-    const sectionLabel = localize(figure.label, ["综述框架", "演进脉络", "五维分类", "技术与权衡", "实证与评测", "未来方向"][activeFigure]);
+    const sectionLabel = localize(figure.label, ["论文概览", "演进脉络", "五维分类", "技术与权衡", "实证与评测", "未来方向"][activeFigure]);
     $("figure-kicker").textContent = String(activeFigure + 1).padStart(2, "0") + " / " + sectionLabel;
     $("figure-counter").textContent = (activeFigure + 1) + " / " + figures.length;
     $("figure-language").textContent = localize("INTERACTIVE", "交互导读");
