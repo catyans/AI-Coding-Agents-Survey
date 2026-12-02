@@ -29,7 +29,7 @@ Peking University, Beijing, China · Zhejiang University, Hangzhou, China<br>
 [DOI Record](https://doi.org/10.1007/s41019-026-00371-9) &nbsp;·&nbsp;
 [Evidence Corpus (CSV)](data/evidence-corpus.csv) &nbsp;·&nbsp;
 [Taxonomy Coding (CSV)](data/taxonomy-coding.csv) &nbsp;·&nbsp;
-[Claim Ledger (CSV)](data/claim-evidence.csv) &nbsp;·&nbsp;
+[Key Conclusions & References (CSV)](data/claim-evidence.csv) &nbsp;·&nbsp;
 [BibTeX](#citation)
 
 </div>
